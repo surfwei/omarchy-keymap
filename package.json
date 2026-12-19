@@ -1,0 +1,10 @@
+{
+  "name": "omarchy-keymap-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "bun prototype.js" },
+  "dependencies": {
+    "@unocss/core": "^66.5.4",
+    "@unocss/preset-wind3": "^66.5.4"
+  }
+}
