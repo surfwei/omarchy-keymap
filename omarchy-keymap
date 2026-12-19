@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != --open ]; }; then
+  echo 'Usage: omarchy-keymap [--open]' >&2
+  exit 2
+fi
+
+umask 077
+cd "$HOME/.local/share/omarchy-keymap"
+# SSH terminals do not inherit the desktop's compositor socket.
+if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+  HYPRLAND_INSTANCE_SIGNATURE=$(systemctl --user show-environment | sed -n 's/^HYPRLAND_INSTANCE_SIGNATURE=//p')
+  export HYPRLAND_INSTANCE_SIGNATURE
+fi
+exec "$HOME/.local/share/mise/shims/bun" prototype.js --live "$@"
