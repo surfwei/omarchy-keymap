@@ -1,8 +1,48 @@
 {
-  "name": "omarchy-keymap-prototype",
-  "private": true,
+  "name": "omarchy-keymap",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Local keyboard layout and shortcut editor for Omarchy and Hyprland, with an offline preview.",
+  "keywords": ["omarchy", "hyprland", "keymap", "shortcuts", "wayland"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surfwei/omarchy-keymap.git"
+  },
   "type": "module",
-  "scripts": { "start": "bun prototype.js" },
+  "bin": {
+    "omarchy-keymap": "omarchy-keymap"
+  },
+  "engines": {
+    "bun": ">=1.2.3"
+  },
+  "files": [
+    "omarchy-keymap",
+    "server.js",
+    "desktop.js",
+    "desktop.lua",
+    "keymap-bksp.c",
+    "index.html",
+    "style.css",
+    "i18n.js",
+    "editor.js",
+    "keymap.js",
+    "timing.js",
+    "backup.js",
+    "shortcuts.js",
+    "library.js",
+    "commands.js",
+    "policy.js",
+    "queries.js",
+    "params/*.js",
+    "catalog/index.js",
+    "catalog/*.json"
+  ],
+  "scripts": {
+    "start": "bun server.js",
+    "demo": "bun server.js --demo",
+    "test": "bun test",
+    "prepublishOnly": "bun test"
+  },
   "dependencies": {
     "@unocss/core": "^66.5.4",
     "@unocss/preset-wind3": "^66.5.4"
