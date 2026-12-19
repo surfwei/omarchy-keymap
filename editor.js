@@ -1007,7 +1007,7 @@ window.addEventListener('blur', clearInput)
 window.addEventListener('hashchange', navigate)
 /** Always distinguish the real desktop from the simulator. */
 function environment() {
-  el('environment').textContent = live ? t('本机 · Hyprland', 'Local · Hyprland') : t('交互原型 · 刷新重置绑定', 'Prototype · Bindings reset on reload')
+  el('environment').textContent = live ? t('本机 · Hyprland', 'Local · Hyprland') : t('预览模式 · 刷新重置绑定', 'Preview · Bindings reset on reload')
 }
 environment()
 /** Relabel the current view without navigating, staging a change or reloading the inspector. */
