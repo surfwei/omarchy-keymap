@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Restore the initial canvas before loading styles or deferred modules.
+    try {
+      /** Explicit overrides only; otherwise use the operating system's scheme. */
+      const storedTheme = localStorage.getItem('keymap.theme')
+      if (storedTheme === 'dark' || storedTheme === 'light') document.querySelector('meta[name="color-scheme"]').content = storedTheme
+      if (localStorage.getItem('keymap.language') === 'en') document.documentElement.lang = 'en'
+    } catch { /* Storage is optional for this local preview. */ }
+  </script>
+  <title data-en="Omarchy Keymap · Key mappings">Omarchy Keymap · 键位映射</title>
+  <link rel="stylesheet" href="/uno.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/i18n.js"></script>
+  <script type="module" src="/editor.js"></script>
+</head>
+<body class="m-0">
+  <header class="flex items-center flex-wrap">
+    <div class="brand">Omarchy <strong>Keymap</strong></div>
+    <nav class="flex" aria-label="工作区" data-en-aria="Workspace">
+      <a href="#edit" data-en="Keymap">自定义</a><a href="#system" data-en="System defaults">系统默认</a>
+      <a href="#migrations" class="flex items-center gap-1"><span data-en="Migrations">待迁移</span><span id="migrationBadge" class="tabular-nums" hidden></span></a>
+      <a href="#library" data-en="Action library">操作库</a><a href="#test" data-en="Try keys">试按</a>
+    </nav>
+    <div class="preferences flex items-center ml-auto">
+      <span id="environment" class="mr-4 text-xs" role="status"></span>
+      <button id="language" type="button" lang="en">English</button>
+      <select id="theme" aria-label="外观" data-en-aria="Appearance">
+        <option value="system" data-en="System theme">跟随系统</option>
+        <option value="light" data-en="Light">浅色</option>
+        <option value="dark" data-en="Dark">深色</option>
+      </select>
+    </div>
+  </header>
+  <main class="mx-auto">
+    <section id="library" hidden aria-labelledby="libraryTitle">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+        <div class="flex gap-4 items-center flex-wrap"><h1 id="libraryTitle" data-en="Action library">操作库</h1><span id="source" class="muted" role="status"></span></div>
+        <button id="backToKey" class="link" hidden>返回键盘</button>
+      </div>
+      <div class="flex gap-3 items-center mb-3 flex-wrap">
+        <input type="search" id="search" aria-label="搜索操作" data-en-aria="Search actions" class="grow" placeholder="搜索中文名称、命令或别名，如「截图」或 theme set" data-en-placeholder="Search names, commands or aliases, e.g. screenshot or theme set" autocomplete="off">
+        <label for="advanced" class="flex items-center gap-2 m-0"><input type="checkbox" id="advanced"><span data-en="Show internal commands">显示内部命令</span></label>
+        <button id="newCommand" class="outlineBtn" data-en="Custom command">自定义命令</button>
+      </div>
+      <p id="loadError" role="alert" class="danger" hidden></p>
+      <div class="catalog">
+        <div id="categories" role="group" aria-label="分类" data-en-aria="Categories"></div>
+        <div class="results flex flex-col min-w-0">
+          <div id="total" class="muted px-4 py-3" role="status"></div>
+          <div id="items" class="overflow-y-auto"></div>
+        </div>
+        <form id="detail" autocomplete="off">
+          <div id="empty" class="muted">选择一项操作查看详情</div>
+          <div id="content" hidden>
+            <div class="muted mb-2" id="kind"></div>
+            <h2 id="opTitle"></h2>
+            <p class="muted" id="description"></p>
+            <details id="examples"><summary data-en="Show examples">查看用法示例</summary><pre id="sample"></pre></details>
+            <div id="customFields" hidden>
+              <label for="shell" data-en="Single-line command">单行命令</label>
+              <input id="shell" class="w-full" placeholder="例如 notify-send 'Hello'" data-en-placeholder="e.g. notify-send 'Hello'" spellcheck="false">
+              <label for="runMode" class="mt-3" data-en="Run mode">运行方式</label>
+              <select id="runMode" class="w-full"><option value="direct" data-en="Run directly">直接执行</option><option value="terminal" data-en="Run in terminal">在终端执行</option><option value="hold" data-en="Keep terminal open">执行后保留终端</option></select>
+            </div>
+            <div id="params" class="grid gap-3"></div>
+            <div class="mt-4 muted" data-en="Command preview">命令预览</div>
+            <pre id="preview"></pre>
+            <p id="guard" class="muted" role="status"></p>
+            <details id="fullPreview"><summary data-en="Show terminal command">查看终端启动命令</summary><pre id="wrapped"></pre></details>
+            <div id="saveArea">
+              <label for="presetName" data-en="Action name">操作名称</label>
+              <input id="presetName" class="w-full" maxlength="64">
+              <div class="flex flex-wrap gap-2 mt-4">
+                <button class="primary" id="use" type="submit">选择键位</button>
+                <button class="outlineBtn" type="submit" id="favorite" data-en="Save preset">收藏预设</button>
+                <button type="button" class="link danger" id="forget" data-en="Remove favorite">取消收藏</button>
+              </div>
+            </div>
+            <p role="status" id="notice" class="mb-0"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="migrations" hidden aria-labelledby="migrationTitle">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+        <h1 id="migrationTitle" data-en="Shortcut migrations">快捷键迁移</h1>
+        <button id="migrationApply" class="primary" disabled>应用</button>
+      </div>
+      <p class="muted" data-en="Your shortcuts take priority. Move the original action to a new shortcut, ignore it, or remove the listed overrides to restore the default.">自定义优先。你可以把系统原操作迁到其他键位、忽略提醒，或移除列出的自定义绑定来恢复默认。</p>
+      <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+        <div id="migrationFilters" class="flex gap-1 flex-wrap" role="group" aria-label="迁移状态" data-en-aria="Migration status">
+          <button data-filter="pending"></button><button data-filter="migrated"></button><button data-filter="ignored"></button>
+        </div>
+        <span class="muted" id="migrationStatus" role="status"></span>
+      </div>
+      <div id="migrationEmpty" class="surface"></div>
+      <div id="migrationTable" class="overflow-x-auto">
+        <table aria-labelledby="migrationTitle">
+          <thead><tr>
+            <th scope="col" data-en="Original shortcut">原快捷键</th><th scope="col" data-en="System action">系统原操作</th>
+            <th scope="col" data-en="Your shortcuts">你的绑定</th><th scope="col" data-en="New shortcut" id="destinationHeading">迁移至</th>
+            <th scope="col" data-en="Actions">处理</th>
+          </tr></thead>
+          <tbody id="migrationRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <div id="keyboardPage">
+    <div id="assignment" class="surface mb-4 flex items-center justify-between gap-3" hidden>
+      <span id="pendingAction"></span><button class="link shrink-0" id="discardAction" data-en="Cancel selection">取消选择</button>
+    </div>
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+      <h1 id="title"></h1>
+      <div id="tools" class="flex flex-wrap items-center gap-2">
+        <button id="importConfig" class="link" type="button" data-en="Import settings">导入配置</button>
+        <input type="file" id="configFile" accept=".json,application/json" hidden>
+        <button id="exportConfig" class="link mr-2" type="button" data-en="Export settings">导出配置</button>
+        <button id="swap" class="outlineBtn" aria-controls="swapGuide board">交换键位</button>
+        <button id="apply" class="primary" disabled>应用</button>
+      </div>
+      <span id="note" class="muted"></span>
+    </div>
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+      <div id="layers" class="flex flex-wrap gap-1" role="group" aria-label="修饰键层" data-en-aria="Modifier layers"></div>
+      <div id="swapGuide" role="status" class="grow px-4 py-2 font-medium bg-[var(--tint)] text-[var(--selected-text)]" hidden></div>
+      <span class="muted text-xs">ANSI · 60%</span>
+    </div>
+    <div class="overflow-x-auto" id="boardScroll">
+      <div id="board" role="group" aria-label="60% 键盘" data-en-aria="60% keyboard"></div>
+    </div>
+    <div class="flex justify-between items-center gap-3 mt-3 flex-wrap">
+      <span id="status" role="status" class="muted"></span>
+      <button id="recordTrigger" class="link" data-en="Record shortcut">录制触发键</button>
+    </div>
+    <section id="inspector" class="surface mt-5" hidden aria-labelledby="trigger">
+      <div class="flex items-center gap-3 flex-wrap">
+        <h2 id="trigger"></h2><span id="current" class="muted"></span>
+        <button id="remove" class="link danger ml-auto" data-en="Remove binding">移除绑定</button>
+        <button id="close" class="link" data-en="Collapse">收起</button>
+      </div>
+      <p id="coverage" class="warning mb-0" role="status" hidden></p>
+      <div id="config" class="mt-4">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <label class="m-0" for="phase" data-en="Trigger">触发时机</label>
+          <select id="phase" aria-describedby="phaseHelp"></select>
+          <div id="otherPhases" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+        <div id="phaseHelp" class="muted mb-4" role="status"></div>
+        <div id="types" class="flex flex-wrap gap-1" role="group" aria-label="操作类型" data-en-aria="Action type">
+          <button data-kind="send" data-en="Send shortcut">发送组合键</button><button data-kind="app" data-en="Switch apps">切换应用</button><button data-kind="nav" data-en="Vim navigation">Vim 导航</button>
+          <button data-kind="operation" data-en="Action library">操作库</button><button data-kind="custom" data-en="Custom command">自定义命令</button>
+        </div>
+        <div id="boundOperation" hidden>
+          <pre id="boundCommand"></pre>
+          <button class="outlineBtn" id="modifyAction" data-en="Edit action">编辑操作</button>
+        </div>
+        <div id="send" class="mt-4">
+          <div class="flex items-end flex-wrap gap-3">
+            <div id="targets" class="flex gap-2 flex-wrap"></div>
+            <div><label for="mainKey" data-en="Target key">目标键</label><select id="mainKey"></select></div>
+            <button id="recordTarget" class="outlineBtn" data-en="Record combination">录制组合键</button>
+          </div>
+          <p id="route" class="muted mb-0" role="status"></p>
+        </div>
+        <div id="app" class="mt-4" hidden>
+          <label for="appAction" data-en="Apps and windows">应用与窗口</label><select id="appAction"></select>
+          <p class="muted mb-0" data-en="Focus the most recent window or launch if none is open. Cycling uses a fixed window order.">切到最近使用的窗口，没有才启动。应用内切换按固定顺序循环。</p>
+        </div>
+        <div id="nav" class="mt-4" hidden>
+          <label for="navigation" data-en="Move the cursor or extend the selection">移动光标或扩展选区</label><select id="navigation"></select>
+        </div>
+      </div>
+    </section>
+    <section id="sandbox" class="surface mt-5" hidden aria-label="模拟桌面" data-en-aria="Simulated desktop">
+      <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+        <h2 data-en="Simulated desktop">模拟桌面</h2><output id="result">点击上方键帽试按</output>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div><label for="text" data-en="Cursor and selection">光标与选区</label><textarea id="text" spellcheck="false" rows="3" wrap="off" readonly>Omarchy Keymap
+Move with H J K L
+Select with Shift</textarea></div>
+        <div><label for="windows" data-en="Active window">当前窗口</label><select id="windows" class="w-full"></select>
+          <p class="muted mb-0" data-en="Focus the text area to try physical shortcuts. Use the on-screen keyboard for system-reserved keys.">也可聚焦左侧文本框，按住真实修饰键试按。系统保留键请用屏幕键盘。</p></div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <dialog id="review" aria-labelledby="reviewHeading">
+    <div class="p-6"><h2 id="reviewHeading">应用更改</h2>
+      <p id="importWarning" class="warning" hidden data-en="This replaces your settings, including unsaved edits. Only import trusted files. Check every command before applying.">将替换当前配置，包括未应用的草稿。只导入可信文件，请逐项核对命令。</p>
+      <p id="scope" class="muted"></p>
+      <p id="reviewCoverage" class="warning" hidden></p>
+      <p id="applyError" class="danger" role="alert" hidden></p>
+      <div id="diff"></div>
+    </div>
+    <div class="grid grid-cols-2"><button id="cancel" autofocus data-en="Keep editing">继续编辑</button><button id="confirm" class="primary" data-en="Confirm changes">确认应用</button></div>
+  </dialog>
+  <dialog id="recorder" aria-labelledby="prompt">
+    <div class="p-6"><h2 id="prompt"></h2><p data-en="Hold the modifiers, then press a key. Left and right modifiers are recorded separately.">按住修饰键，再按主键。左右修饰键会分别记录。</p>
+      <output id="heard" class="block mb-4">等待输入…</output><button id="stop" data-en="Cancel recording">取消录制</button>
+    </div>
+  </dialog>
+</body>
+</html>
