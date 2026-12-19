@@ -1,0 +1,632 @@
+[
+  {"name": "theme", "commands": [
+    {"route": "omarchy theme current", "name": "current", "summary": "Show current theme", "examples": ["omarchy theme current"]},
+    {"route": "omarchy theme list", "name": "list", "summary": "List available themes", "args": "[--folders]", "examples": ["omarchy theme list", "omarchy theme set \"Tokyo Night\""]},
+    {"route": "omarchy theme set", "name": "set", "summary": "Apply an Omarchy theme", "args": "<theme-name>", "examples": ["omarchy theme list", "omarchy theme set \"Tokyo Night\""]},
+    {"route": "omarchy theme bg cache", "name": "bg cache", "summary": "Cache background switcher thumbnails for the current theme"},
+    {"route": "omarchy theme bg current", "name": "bg current", "summary": "Show current background", "examples": ["omarchy theme bg current"]},
+    {"route": "omarchy theme bg install", "name": "bg install", "summary": "Open the current theme's user background folder"},
+    {"route": "omarchy theme bg intro", "name": "bg intro", "summary": "Enable or disable background intros", "args": "<enable|disable|toggle|status>", "examples": ["omarchy theme bg intro toggle", "omarchy theme bg intro disable"]},
+    {"route": "omarchy theme bg next", "name": "bg next", "summary": "Cycle to the next background for the current theme", "examples": ["omarchy theme bg next"]},
+    {"route": "omarchy theme bg set", "name": "bg set", "summary": "Set the current background image or video", "args": "<path-to-media>", "examples": ["omarchy theme bg set ~/Pictures/background.png"]},
+    {"route": "omarchy theme bg-switcher", "name": "bg-switcher", "summary": "Open the Omarchy background switcher", "aliases": ["omarchy background", "omarchy theme bg switcher"]},
+    {"route": "omarchy theme dir", "name": "dir", "summary": "Print the directory holding a theme, preferring a user-installed copy", "args": "<theme-name>", "examples": ["omarchy theme dir tokyo-night"]},
+    {"route": "omarchy theme extras", "name": "extras", "summary": "List the user-installed themes that came from a git clone", "examples": ["omarchy theme extras"]},
+    {"route": "omarchy theme install", "name": "install", "summary": "Install a theme from a git repository", "args": "[git-repo-url]", "examples": ["omarchy theme install git@github.com:example/omarchy-example-theme.git"]},
+    {"route": "omarchy theme refresh", "name": "refresh", "summary": "Refresh the current theme from its templates."},
+    {"route": "omarchy theme remove", "name": "remove", "summary": "Remove a user-installed theme", "args": "[theme-name]", "examples": ["omarchy theme remove \"My Theme\""]},
+    {"route": "omarchy theme switcher", "name": "switcher", "summary": "Open the Omarchy theme switcher"},
+    {"route": "omarchy theme update", "name": "update", "summary": "Update user-installed git themes"}
+  ]},
+  {"name": "capture", "commands": [
+    {"route": "omarchy capture screenshot", "name": "screenshot", "summary": "Take a screenshot", "args": "[smart|region|windows|fullscreen|scroll] [copy|save]", "examples": ["omarchy screenshot", "omarchy capture screenshot region"], "aliases": ["omarchy screenshot"]},
+    {"route": "omarchy capture screenrecording", "name": "screenrecording", "summary": "Start or stop screen recording", "args": "[--fullscreen] [--with-desktop-audio] [--with-microphone-audio] [--with-webcam] [--webcam-device=<device>] [--webcam-size=<small|medium|large>] [--resolution=<size>] [--stop-recording] [--status]", "examples": ["omarchy screenrecord", "omarchy capture screenrecording --with-desktop-audio"], "aliases": ["omarchy screenrecord"]},
+    {"route": "omarchy capture qr", "name": "qr", "summary": "Decode a QR code from a screenshot region", "examples": ["omarchy capture qr"]},
+    {"route": "omarchy capture screenrecording with webcam", "name": "screenrecording with webcam", "summary": "Pick a webcam and start a screen recording with it", "examples": ["omarchy capture screenrecording-with-webcam"]},
+    {"route": "omarchy capture text", "name": "text", "summary": "Extract text from a screenshot region with OCR", "examples": ["omarchy capture text"]},
+    {"route": "omarchy capture webcam resize", "name": "webcam resize", "summary": "Resize the active webcam recording overlay", "args": "<smaller|larger|reset|small|medium|large>", "examples": ["omarchy capture webcam resize smaller", "omarchy-capture-webcam-resize reset"]}
+  ]},
+  {"name": "font", "commands": [
+    {"route": "omarchy font current", "name": "current", "summary": "Show current monospace font", "examples": ["omarchy font current"]},
+    {"route": "omarchy font list", "name": "list", "summary": "List available monospace fonts", "examples": ["omarchy font list", "omarchy font set \"CaskaydiaMono Nerd Font\""]},
+    {"route": "omarchy font set", "name": "set", "summary": "Set the system monospace font", "args": "<font-name>", "examples": ["omarchy font list", "omarchy font set \"CaskaydiaMono Nerd Font\""]},
+    {"route": "omarchy font cjk", "name": "cjk", "summary": "Show or set the glyph forms for Chinese, Japanese, and Korean text", "args": "[jp|kr|sc|tc|hk|default]", "examples": ["omarchy font cjk", "omarchy font cjk jp", "omarchy font cjk default"]}
+  ]},
+  {"name": "agent", "commands": [
+    {"route": "omarchy agent", "name": "agent", "summary": "Launch the default coding agent in a terminal", "args": "[--inline] [--pick] [--local-model <recipe>] [--agent <id>] [--provider <fireworks|openrouter|deepseek|minimax|synthetic|zai>] [--session <id>|--continue] [--app-id=<app-id>]", "examples": ["omarchy agent", "omarchy agent --inline", "omarchy agent --agent codex", "omarchy agent --provider fireworks"]},
+    {"route": "omarchy agent account add", "name": "account add", "summary": "Sign in to an agent subscription", "args": "[--check] [--events] [--reauth <account>] [agy|claude|codex|copilot|cursor|deepseek|fireworks|grok|minimax|muse|opencode|openrouter|synthetic|zai] [label]", "examples": ["omarchy agent account add claude", "omarchy agent account add Work", "omarchy agent account add codex Side", "omarchy agent account add muse"]},
+    {"route": "omarchy agent account copy", "name": "account copy", "summary": "Copy subscription account logins to another Omarchy machine over SSH", "args": "[--replace] <ssh-host> [claude|codex|grok...]", "examples": ["omarchy agent account copy laptop", "omarchy agent account copy user@desktop claude"]},
+    {"route": "omarchy agent account list", "name": "account list", "summary": "List Claude, Codex, and Grok subscription accounts and their limits", "args": "[claude|codex|grok] [--json]", "examples": ["omarchy agent account list", "omarchy agent account list claude --json"]},
+    {"route": "omarchy agent account remove", "name": "account remove", "summary": "Forget an agent sign-in, handing a Claude, Codex, or Grok account's sessions to another", "args": "[--yes] [--agent] [agy|claude|codex|copilot|cursor|deepseek|fireworks|grok|minimax|muse|opencode|openrouter|synthetic|zai] [account]", "examples": ["omarchy agent account remove work", "omarchy agent account remove codex side", "omarchy agent account remove openrouter"]},
+    {"route": "omarchy agent account rename", "name": "account rename", "summary": "Rename a Claude, Codex, or Grok subscription account", "args": "[claude|codex|grok] <account> <name>", "examples": ["omarchy agent account rename primary Hey", "omarchy agent account rename codex side Side project"]},
+    {"route": "omarchy agent account threshold", "name": "account threshold", "summary": "Set how full a Claude, Codex, or Grok account gets before Omarchy offers to switch", "args": "[claude|codex|grok] [percent]", "examples": ["omarchy agent account threshold", "omarchy agent account threshold 90", "omarchy agent account threshold codex 90"]},
+    {"route": "omarchy agent account use", "name": "account use", "summary": "Choose which Claude, Codex, or Grok account sessions use", "args": "[claude|codex|grok] [account|next]", "examples": ["omarchy agent account use work", "omarchy agent account use main", "omarchy agent account use codex next"]},
+    {"route": "omarchy agent crash", "name": "crash", "summary": "Diagnose a crashed process with the default coding agent", "args": "<pid> [comm] [exe] [signal]", "examples": ["omarchy agent crash 1516893"]},
+    {"route": "omarchy agent instructions", "name": "instructions", "summary": "Link every agent harness's global instructions to ~/.agents/AGENTS.md", "args": "[--edit] [harness...]", "examples": ["omarchy agent instructions", "omarchy agent instructions --edit", "omarchy agent instructions codex"]},
+    {"route": "omarchy agent look app", "name": "look app", "summary": "Screenshot a desktop program an agent built, then close it", "args": "[--keys \"Down Return\"] [--theme <name|dir>] [--language <code>] [--after seconds] [--size WxH] [--out file.png] -- <command> [args...]", "examples": ["omarchy agent look app -- ./build/tally", "omarchy agent look app --keys \"N\" -- ./build/tally", "omarchy agent look app --theme catppuccin-latte --language ar -- ./build/tally"]},
+    {"route": "omarchy agent look page", "name": "look page", "summary": "Screenshot a web page an agent built and report its console errors", "args": "<file.html|url> [--keys \"Space ArrowLeft\"] [--after ms] [--theme <name>] [--size WxH] [--out file.png]", "examples": ["omarchy agent look page index.html", "omarchy agent look page game.html --keys \"Space ArrowLeft\" --after 5000", "omarchy agent look page game.html --keys \"Space +900 ArrowUp +600 ArrowLeft:400\" --after 1000"]},
+    {"route": "omarchy agent look plugin", "name": "look plugin", "summary": "Screenshot a shell plugin's bar widget and report its QML errors", "args": "<plugin-dir> [--set property=value]... [--out file.png]", "examples": ["omarchy agent look plugin ~/.config/omarchy/plugins/alice.counter", "omarchy agent look plugin ~/.config/omarchy/plugins/alice.counter --set count=42"]},
+    {"route": "omarchy agent look theme", "name": "look theme", "summary": "Preview a theme an agent made as a desktop, without applying it", "args": "<theme-dir> [--out file.png]", "examples": ["omarchy agent look theme ~/.config/omarchy/themes/tea-house"]},
+    {"route": "omarchy agent make", "name": "make", "summary": "Have an agent make a new theme, plugin, app, or game", "args": "[--agent <id> | --provider <id> | --local-model <model>] <theme|plugin|app|game>", "examples": ["omarchy agent make theme", "omarchy agent make --agent claude app", "omarchy agent make --local-model qwen3.8-27b-gufo game"]},
+    {"route": "omarchy agent prompt", "name": "prompt", "summary": "Launch the default coding agent with a prompt", "args": "[--inline] <prompt...>", "examples": ["omarchy agent prompt \"Review this project\""]},
+    {"route": "omarchy agent resume", "name": "resume", "summary": "Resume a coding agent session once on the next login", "args": "set [--agent <name>] [--session <id>|--continue] [--dir <path>] [--prompt <text>|--prompt-file <path>] [--app-id=<id>] | status [--json] | off | --active", "examples": ["omarchy agent resume set --prompt \"Check kernel logs after reboot\"", "omarchy agent resume status", "omarchy agent resume off"]},
+    {"route": "omarchy agent usage update", "name": "usage update", "summary": "Regenerate the AI agent usage data files", "args": "[--force] [--limits-only] [--except <agent>] [agent...]", "examples": ["omarchy agent usage-update", "omarchy agent usage-update claude", "omarchy agent usage-update --except codex"]}
+  ]},
+  {"name": "ascii", "commands": [
+    {"route": "omarchy ascii", "name": "ascii", "summary": "Render text as ASCII art in the font the Omarchy logo is drawn in", "args": "[text...]", "examples": ["omarchy ascii Omarchy", "omarchy ascii \"Hello there\""]}
+  ]},
+  {"name": "audio", "commands": [
+    {"route": "omarchy audio input mute", "name": "input mute", "summary": "Toggle microphone mute. Drives the hardware mic-mute LED on laptops that expose one."},
+    {"route": "omarchy audio input set default", "name": "input set default", "summary": "Set the default audio input and move active streams", "args": "<node-id> <source-name>", "examples": ["omarchy audio input set default 43 alsa_input.pci-0000_00_1f.3.analog-stereo"]},
+    {"route": "omarchy audio mv7plus", "name": "mv7plus", "summary": "Control a connected Shure MV7+ microphone's onboard DSP", "args": "status [--json] | mode [auto|manual] | gain [0..36] | tone [-100..100|dark|natural|bright] | mute [on|off|toggle] | hpf [off|75|150] | denoiser [on|off|toggle] | popper [on|off|toggle] | limiter [on|off|toggle] | compressor [off|light|medium|heavy] | reverb [on|off|toggle|type|intensity|monitor] | monitor <mic|playback> [0..100] | preset <neutral|factory>", "examples": ["omarchy audio mv7plus status", "omarchy audio mv7plus preset neutral", "omarchy audio mv7plus hpf 75", "omarchy audio mv7plus denoiser on"]},
+    {"route": "omarchy audio output set default", "name": "output set default", "summary": "Set the default audio output and move active streams", "args": "<node-id> <sink-name>", "examples": ["omarchy audio output set default 42 alsa_output.pci-0000_00_1f.3.analog-stereo"]},
+    {"route": "omarchy audio output sink", "name": "output sink", "summary": "Print the sink whose volume and mute a given output really uses", "args": "[sink-name]", "examples": ["omarchy audio output sink", "omarchy audio output sink omarchy_speaker_tuning"]},
+    {"route": "omarchy audio output switch", "name": "output switch", "summary": "Switch between audio outputs while preserving the mute status"},
+    {"route": "omarchy audio output volume", "name": "output volume", "summary": "Adjust output volume and show the Omarchy OSD", "args": "<raise|lower|mute-toggle|+N|-N>", "examples": ["omarchy audio output volume raise", "omarchy audio output volume lower", "omarchy audio output volume mute-toggle", "omarchy audio output volume +1"]},
+    {"route": "omarchy audio sink availability", "name": "sink availability", "summary": "Print PulseAudio sink or source availability for the shell", "args": "[sources]"},
+    {"route": "omarchy audio source switch", "name": "source switch", "summary": "Cycle to the next media source and transfer playback when the current source is playing", "args": "[next|previous]", "examples": ["omarchy audio source switch", "omarchy-audio-source-switch previous"]},
+    {"route": "omarchy audio tuning", "name": "tuning", "summary": "Manage the speaker tuning for this laptop", "args": "on [--force] | off | status | match | fronted-sink", "examples": ["omarchy audio tuning status", "omarchy audio tuning on", "omarchy audio tuning off"]}
+  ]},
+  {"name": "bar", "commands": [
+    {"route": "omarchy bar", "name": "bar", "summary": "Configure the bar and its widget layout", "args": "use <id> | reset | defaults | position [top|bottom|left|right] | background [opaque|glassy|none|cycle] | put <id> [placement] | move <id> [placement] | set <id> <key> <value> [--json] [placement] | get <id> <key>", "examples": ["omarchy bar use local.neon-bar", "omarchy bar put omarchy.keyboard-layout --after omarchy.clock", "omarchy bar move omarchy.weather --section centerBegin --index 0", "omarchy bar set omarchy.clock format HH:mm"]}
+  ]},
+  {"name": "battery", "commands": [
+    {"route": "omarchy battery limit", "name": "limit", "summary": "Manage the battery charge limit (80% cap, 100% once, or full)", "args": "status [--shell] | on | off | once | toggle"},
+    {"route": "omarchy battery present", "name": "present", "summary": "Returns true if a battery is present on the system."},
+    {"route": "omarchy battery status", "name": "status", "summary": "Returns a formatted battery status string with percentage and power draw/charge.", "args": "[--shell]"}
+  ]},
+  {"name": "bluetooth", "commands": [
+    {"route": "omarchy bluetooth", "name": "bluetooth", "summary": "Control Bluetooth power, scanning, pairing, and devices", "args": "status [--json] | on|off|toggle [--json] | list [--connected] [--paired] [--all] [--json] | scan [--timeout <sec>] [--all] [--json] | info <device> [--json] | pair <device> [--json] | connect <device> [--json] | disconnect <device> [--json] | forget <device> [--json] | trust|untrust <device> [--json]", "examples": ["omarchy bluetooth status", "omarchy bluetooth scan", "omarchy bluetooth connect \"AirPods Pro\"", "omarchy bluetooth off"]},
+    {"route": "omarchy bluetooth device", "name": "device", "summary": "Control a Bluetooth device", "args": "[pair|connect|disconnect|forget] <address>", "examples": ["omarchy bluetooth device connect 00:11:22:33:44:55"]},
+    {"route": "omarchy bluetooth power", "name": "power", "summary": "Turn Bluetooth on or off, remembered across reboots", "args": "<on|off|toggle|is-on>"}
+  ]},
+  {"name": "boot", "commands": [
+    {"route": "omarchy boot switch", "name": "switch", "summary": "Move this machine from the Limine boot loader to systemd-boot, the boot loader Secure Boot needs", "args": "[--available] [--check] [--yes] | status | revert | install [--no-efi-register] [--no-fallback] [--prefer PKGBASE] [--initramfs PKGBASE=FILE]", "examples": ["omarchy-boot-switch --check", "omarchy-boot-switch", "omarchy-boot-switch status"], "requires_sudo": true}
+  ]},
+  {"name": "branding", "commands": [
+    {"route": "omarchy branding about", "name": "about", "summary": "Edit, set, or reset About branding", "args": "<image|text|reset>", "examples": ["omarchy branding about image", "omarchy branding about text", "omarchy branding about reset"]},
+    {"route": "omarchy branding screensaver", "name": "screensaver", "summary": "Edit, set, or reset screensaver branding", "args": "<image|text|reset>", "examples": ["omarchy branding screensaver image", "omarchy branding screensaver text", "omarchy branding screensaver reset"]}
+  ]},
+  {"name": "brightness", "commands": [
+    {"route": "omarchy brightness display", "name": "display", "summary": "Show or adjust brightness on the focused display.", "args": "[--no-osd] [--monitor name] [+N%|N%-|N%|off|on]", "examples": ["omarchy brightness display", "omarchy brightness display +5%", "omarchy brightness display --monitor DP-1 50%", "omarchy brightness display off", "omarchy brightness display on"]},
+    {"route": "omarchy brightness display apple", "name": "display apple", "summary": "Show or adjust Apple Studio Display and Apple XDR Display brightness using asdcontrol.", "args": "[--no-osd] [+N%|N%-|N%]", "examples": ["omarchy brightness display apple", "omarchy brightness display apple +5%", "omarchy brightness display apple --no-osd 50%"]},
+    {"route": "omarchy brightness display ddc", "name": "display ddc", "summary": "Show or adjust DDC/CI display brightness for a Hyprland monitor.", "args": "<monitor> [+N%|N%-|N%]", "examples": ["omarchy-brightness-display-ddc DP-1", "omarchy-brightness-display-ddc DP-1 50%"]},
+    {"route": "omarchy brightness keyboard", "name": "keyboard", "summary": "Adjust keyboard backlight brightness using available steps.", "args": "[--no-osd] <up|down|cycle|off|restore>"},
+    {"route": "omarchy brightness keyboard mute", "name": "keyboard mute", "summary": "Set the mic-mute indicator LED on laptops that expose a platform::micmute LED node.", "args": "<on|off>"}
+  ]},
+  {"name": "camera", "commands": [
+    {"route": "omarchy camera", "name": "camera", "summary": "Control the tuned webcam's live image settings", "args": "status [--json] | brightness [-1.0..1.0] | gamma [0.5..3.0] | contrast [0.0..2.0] | saturation [0.0..2.0] | warmth [-1.0..1.0] | tint [-1.0..1.0] | set <key=value ...> | reset [control]", "examples": ["omarchy camera status", "omarchy camera warmth 0.25", "omarchy camera brightness -- -0.10", "omarchy camera reset"]},
+    {"route": "omarchy camera tuning", "name": "tuning", "summary": "Manage the webcam relay and image tuning for this laptop", "args": "on [--force] | off | status | match | set <key=value>... | reset", "examples": ["omarchy camera tuning status", "omarchy camera tuning set gamma=1.5 contrast=1.05 saturation=1.4", "omarchy camera tuning reset"]}
+  ]},
+  {"name": "channel", "commands": [
+    {"route": "omarchy channel current", "name": "current", "summary": "Print the active Omarchy package channel"},
+    {"route": "omarchy channel set", "name": "set", "summary": "Set the Omarchy package channel.", "args": "<stable|rc|edge|dev>", "requires_sudo": true}
+  ]},
+  {"name": "cmd", "commands": [
+    {"route": "omarchy cmd missing", "name": "missing", "summary": "Check whether any required commands are missing"},
+    {"route": "omarchy cmd present", "name": "present", "summary": "Check whether all required commands are available"}
+  ]},
+  {"name": "crash", "commands": [
+    {"route": "omarchy crash mute", "name": "mute", "summary": "Silence crash notifications for one program, or list what is silenced", "args": "[--] [<program>] [on|off|toggle]", "examples": ["omarchy crash mute", "omarchy crash mute hyprland", "omarchy crash mute /usr/bin/hyprland", "omarchy crash mute hyprland off"]}
+  ]},
+  {"name": "debug", "commands": [
+    {"route": "omarchy debug", "name": "debug", "summary": "Print debugging information", "args": "[--no-sudo] [--print]", "examples": ["omarchy-debug --print --no-sudo"], "requires_sudo": true},
+    {"route": "omarchy debug idle", "name": "idle", "summary": "Show idle, screensaver, and lock diagnostics", "args": "[log-lines]", "examples": ["omarchy-debug-idle", "omarchy-debug-idle 400"]}
+  ]},
+  {"name": "default", "commands": [
+    {"route": "omarchy default agent", "name": "agent", "summary": "Set and launch the default coding agent", "args": "[local|pi|omp|opencode|ori|claude|codex|grok|openclaw|agy|hermes|copilot|crush|cursor-agent|muse|kimi|qwen|dsh|mcode|freebuff|kilo|devin|amp]", "examples": ["omarchy default agent", "omarchy default agent codex", "omarchy default agent local", "omarchy default agent local qwen3.8-27b-gufo"]},
+    {"route": "omarchy default browser", "name": "browser", "summary": "Set the default browser for Omarchy and XDG handlers", "args": "[chromium|chrome|brave|brave-origin|edge|firefox|zen|ladybird]", "examples": ["omarchy default browser firefox", "omarchy default browser brave"]},
+    {"route": "omarchy default dictation", "name": "dictation", "summary": "Get or set the default dictation backend", "args": "[backend]", "examples": ["omarchy default dictation", "omarchy default dictation superwhisper"]},
+    {"route": "omarchy default editor", "name": "editor", "summary": "Set the default editor used by omarchy-launch-editor", "args": "[plain|code|cursor|zed|sublime_text|helix|vim|emacs|nvim]", "examples": ["omarchy default editor", "omarchy default editor plain", "omarchy default editor helix"]},
+    {"route": "omarchy default terminal", "name": "terminal", "summary": "Set the default terminal used by xdg-terminal-exec", "args": "[alacritty|foot|ghostty|kitty]", "examples": ["omarchy default terminal ghostty", "omarchy default terminal kitty"]}
+  ]},
+  {"name": "dev", "commands": [
+    {"route": "omarchy dev add migration", "name": "add migration", "summary": "Create a new Omarchy migration in the current source tree.", "args": "[--no-edit]"},
+    {"route": "omarchy dev benchmark cli", "name": "benchmark cli", "summary": "Measure Omarchy CLI response times", "args": "[--repeat=<count>]", "examples": ["omarchy dev benchmark cli", "omarchy dev benchmark cli --repeat=10"]},
+    {"route": "omarchy dev benchmark theme switcher", "name": "benchmark theme switcher", "summary": "Measure theme switcher cache and selector prep times", "args": "[--repeat=<count>] [--keep-cache]", "examples": ["omarchy dev benchmark theme switcher", "omarchy dev benchmark theme-switcher --repeat=10"], "aliases": ["omarchy dev benchmark theme-switcher"]},
+    {"route": "omarchy dev font", "name": "font", "summary": "Add branded glyphs to the Omarchy icon font", "args": "list [--font <path>] | add <name> <svg-file-or-url> [--codepoint <codepoint>] [--font <path>]", "examples": ["omarchy dev font list", "omarchy dev font add ollama https://simpleicons.org/icons/ollama.svg"]},
+    {"route": "omarchy dev install ydoo", "name": "install ydoo", "summary": "Install and enable ydotool mouse automation for Omarchy development", "requires_sudo": true},
+    {"route": "omarchy dev link", "name": "link", "summary": "Point Omarchy at a local checkout after reboot", "args": "<path-to-checkout> [--no-reboot]", "examples": ["omarchy dev link ~/omarchy"]},
+    {"route": "omarchy dev pkg test", "name": "pkg test", "summary": "Build and install an Omarchy package from a local checkout", "args": "[package-name] [path-to-checkout]", "examples": ["omarchy dev pkg-test", "omarchy dev pkg-test omarchy-dev ~/Work/omarchy/omarchy-installer"]},
+    {"route": "omarchy dev status", "name": "status", "summary": "Show the current Omarchy dev-link state"},
+    {"route": "omarchy dev theme preview", "name": "theme preview", "summary": "Preview an Omarchy theme palette in the terminal", "args": "[theme-name|theme-dir|colors.toml] [--no-color] [--no-osc|--osc]", "examples": ["omarchy dev theme-preview", "omarchy dev theme-preview tokyo-night", "omarchy dev theme-preview themes/gruvbox/colors.toml --no-color --no-osc"]},
+    {"route": "omarchy dev ui preview", "name": "ui preview", "summary": "Open the omarchy-shell dev gallery (qs.Ui kit preview)", "args": "[section]", "examples": ["omarchy dev ui-preview", "omarchy dev ui-preview button", "omarchy dev ui-preview button-group", "omarchy dev ui-preview slider"]},
+    {"route": "omarchy dev unlink", "name": "unlink", "summary": "Restore Omarchy to the package install after reboot", "args": "[--no-reboot]"}
+  ]},
+  {"name": "device", "commands": [
+    {"route": "omarchy device gpu hybrid", "name": "gpu hybrid", "summary": "Toggle dedicated vs integrated GPU mode via supergfxd (for hybrid gpu laptops, like Asus G14).", "requires_sudo": true},
+    {"route": "omarchy device keyboard toprow", "name": "keyboard toprow", "summary": "Choose whether the keyboard's top row sends F1-F12 or media keys by default", "args": "[mediakeys|fnkeys]", "examples": ["omarchy device keyboard toprow", "omarchy device keyboard toprow mediakeys", "omarchy device keyboard toprow fnkeys"], "requires_sudo": true},
+    {"route": "omarchy device touchpad", "name": "touchpad", "summary": "Enable, disable, or toggle the touchpad", "args": "[on|off|toggle]"},
+    {"route": "omarchy device touchscreen", "name": "touchscreen", "summary": "Enable, disable, or toggle the touch functionality of the screen", "args": "[on|off|toggle]"}
+  ]},
+  {"name": "dictation", "commands": [
+    {"route": "omarchy dictation", "name": "dictation", "summary": "Record dictation with the configured backend", "args": "<start|stop|toggle>", "examples": ["omarchy dictation start", "omarchy dictation toggle"]},
+    {"route": "omarchy dictation hex", "name": "hex", "summary": "Record dictation using Hex", "args": "<start|stop|toggle>"},
+    {"route": "omarchy dictation superwhisper", "name": "superwhisper", "summary": "Record dictation using Superwhisper", "args": "<start|stop|toggle>"},
+    {"route": "omarchy dictation voxtype", "name": "voxtype", "summary": "Record dictation using Voxtype", "args": "<start|stop|toggle>"}
+  ]},
+  {"name": "disk", "commands": [
+    {"route": "omarchy disk speedtest", "name": "speedtest", "summary": "Measure live disk read and write speed", "args": "[target-dir]"}
+  ]},
+  {"name": "display", "commands": [
+    {"route": "omarchy display text size", "name": "text size", "summary": "Scale text everywhere — omarchy shell, GTK apps, and terminals", "args": "[size|reset]", "examples": ["omarchy display text size", "omarchy display text size 16", "omarchy display text size reset"]}
+  ]},
+  {"name": "dns", "commands": [
+    {"route": "omarchy dns", "name": "dns", "summary": "Show or configure the system DNS provider", "args": "[Cloudflare|Google|AliDNS|DHCP|Custom]", "examples": ["omarchy dns", "omarchy dns Cloudflare", "omarchy dns Custom"]}
+  ]},
+  {"name": "dock", "commands": [
+    {"route": "omarchy dock", "name": "dock", "summary": "Configure the app dock", "args": "position [top|bottom|left|right] | visibility [always|first-app|hidden|off] | background [auto|glassy|none] | pinned [<desktop-id>...] | pin <desktop-id> | unpin <desktop-id> | defaults", "examples": ["omarchy dock position left", "omarchy dock visibility always", "omarchy dock pin folio"]}
+  ]},
+  {"name": "drive", "commands": [
+    {"route": "omarchy drive info", "name": "info", "summary": "Print drive information such as size, model, and mount details", "args": "<drive>"},
+    {"route": "omarchy drive password", "name": "password", "summary": "Set a new password for an encrypted drive, or with --login for the system disk and your login together", "args": "[--login]", "requires_sudo": true},
+    {"route": "omarchy drive select", "name": "select", "summary": "Select a drive from a list with info that includes space and brand. Used by omarchy-drive-password."}
+  ]},
+  {"name": "file", "commands": [
+    {"route": "omarchy file select", "name": "select", "summary": "Pick files with the desktop file chooser", "args": "[--title <title>] [--multiple] [--directory] [--extensions \"<ext ext...>\"]", "examples": ["omarchy file select --title \"Send with Tailscale\" --multiple", "omarchy file select --title \"Pick image\" --extensions \"png svg\"", "omarchy file select --title \"Share folder\" --directory"]}
+  ]},
+  {"name": "games", "commands": [
+    {"route": "omarchy games retro cores", "name": "retro cores", "summary": "List installed RetroArch core names"},
+    {"route": "omarchy games retro install", "name": "retro install", "summary": "Create a desktop launcher for a RetroArch game", "args": "[core path-to-game]", "examples": ["omarchy games retro install snes9x ~/Games/roms/snes/game.sfc", "omarchy-games-retro-install /usr/lib/libretro/mgba_libretro.so ~/Games/roms/gba/game.gba"]},
+    {"route": "omarchy games vibes copy", "name": "vibes copy", "summary": "Copy a game in Game Vibes into ~/Games/vibes to keep working on it", "args": "<game> [new-name]", "examples": ["omarchy games vibes copy checkmate", "omarchy games vibes copy neon-swarm neon-swarm-2"]},
+    {"route": "omarchy games vibes install", "name": "vibes install", "summary": "Install a game into Game Vibes from a git repository", "args": "[git-repo-url]", "examples": ["omarchy games vibes install https://github.com/example/omarchy-snake-game.git"]},
+    {"route": "omarchy games vibes launch", "name": "vibes launch", "summary": "Open Game Vibes Studio, Omarchy's games and the ones made in ~/Games/vibes, in the current theme", "args": "[--url] [--new] [--agent <id>] [--model <id>] [game]", "examples": ["omarchy games vibes launch", "omarchy games vibes launch snake", "omarchy games vibes launch --new --agent claude"]},
+    {"route": "omarchy games vibes remove", "name": "vibes remove", "summary": "Remove a game from ~/Games/vibes", "args": "[game]", "examples": ["omarchy games vibes remove snake"]},
+    {"route": "omarchy games vibes update", "name": "vibes update", "summary": "Update the Game Vibes games installed from git repositories"}
+  ]},
+  {"name": "hibernation", "commands": [
+    {"route": "omarchy hibernation available", "name": "available", "summary": "Check if hibernation is supported"},
+    {"route": "omarchy hibernation encrypted", "name": "encrypted", "summary": "Check that every disk swap a hibernation image can go to is encrypted"},
+    {"route": "omarchy hibernation remove", "name": "remove", "summary": "Remove hibernation setup including swap and boot resume settings", "requires_sudo": true},
+    {"route": "omarchy hibernation setup", "name": "setup", "summary": "Set up hibernation with swap and boot resume configuration", "args": "[--force] [--no-rebuild]", "requires_sudo": true}
+  ]},
+  {"name": "hook", "commands": [
+    {"route": "omarchy hook", "name": "hook", "summary": "Run a named hook from ~/.config/omarchy/hooks/<name> and ~/.config/omarchy/hooks/<name>.d/.", "args": "[name] [args...]"},
+    {"route": "omarchy hook install", "name": "install", "summary": "Install a hook into ~/.config/omarchy/hooks/<type>.d/", "args": "<type> <file>", "examples": ["omarchy hook install post-update ~/my-hook"]}
+  ]},
+  {"name": "hw", "commands": [
+    {"route": "omarchy hw aarch64", "name": "aarch64", "summary": "Detect whether the CPU is aarch64 (every ARM machine, Apple Silicon included)."},
+    {"route": "omarchy hw aarch64 apple", "name": "aarch64 apple", "summary": "Detect whether the computer is an Apple Silicon Mac."},
+    {"route": "omarchy hw aarch64 gb10", "name": "aarch64 gb10", "summary": "Detect whether the computer is an NVIDIA GB10 desktop, such as the DGX Spark."},
+    {"route": "omarchy hw aarch64 n1x", "name": "aarch64 n1x", "summary": "Detect whether the computer is an NVIDIA N1x laptop."},
+    {"route": "omarchy hw aarch64 qualcomm", "name": "aarch64 qualcomm", "summary": "Detect whether the computer is a Qualcomm Snapdragon machine."},
+    {"route": "omarchy hw asus expertbook b9406", "name": "asus expertbook b9406", "summary": "Detect ASUS ExpertBook B9406 series laptops on Intel Panther Lake."},
+    {"route": "omarchy hw asus rog", "name": "asus rog", "summary": "Detect whether the computer is an Asus ROG machine."},
+    {"route": "omarchy hw asus zenbook ux5406aa", "name": "asus zenbook ux5406aa", "summary": "Detect ASUS Zenbook UX5406AA series laptops on Intel Panther Lake."},
+    {"route": "omarchy hw dell xps haptic touchpad", "name": "dell xps haptic touchpad", "summary": "Match Dell XPS systems with the Synaptics haptic touchpad."},
+    {"route": "omarchy hw dell xps oled", "name": "dell xps oled", "summary": "Match Dell XPS systems with LG OLED panel on Intel Panther Lake (Xe3) GPU."},
+    {"route": "omarchy hw display", "name": "display", "summary": "Print the most likely display backlight device.", "examples": ["omarchy-hw-display"]},
+    {"route": "omarchy hw elgato camlink 4k", "name": "elgato camlink 4k", "summary": "Detect whether an Elgato Cam Link 4K is plugged in."},
+    {"route": "omarchy hw external monitors", "name": "external monitors", "summary": "Returns true when an external monitor is physically connected."},
+    {"route": "omarchy hw facetimehd", "name": "facetimehd", "summary": "Detect a Broadcom FaceTime HD PCIe webcam (14e4:1570)."},
+    {"route": "omarchy hw framework16", "name": "framework16", "summary": "Detect whether the computer is a Framework Laptop 16."},
+    {"route": "omarchy hw hybrid gpu", "name": "hybrid gpu", "summary": "Detect whether the system has an active hybrid GPU configuration"},
+    {"route": "omarchy hw intel", "name": "intel", "summary": "Detect whether the computer has an Intel CPU."},
+    {"route": "omarchy hw intel ptl", "name": "intel ptl", "summary": "Detect whether the computer has an Intel Panther Lake GPU."},
+    {"route": "omarchy hw intel sof", "name": "intel sof", "summary": "Detect an Intel SOF-capable audio DSP"},
+    {"route": "omarchy hw laptop", "name": "laptop", "summary": "Returns true when running on a laptop (has a lid or laptop chassis)."},
+    {"route": "omarchy hw match", "name": "match", "summary": "Match against the computer's DMI product name or product family (case-insensitive).", "args": "<pattern>"},
+    {"route": "omarchy hw match device tree", "name": "match device tree", "summary": "Match against the device tree's top-level compatible strings (whole string, case-insensitive).", "args": "<compatibles...>"},
+    {"route": "omarchy hw nvidia", "name": "nvidia", "summary": "Detect whether the computer has an NVIDIA GPU."},
+    {"route": "omarchy hw nvidia display", "name": "nvidia display", "summary": "Detect whether NVIDIA drives the display (rather than a hybrid iGPU)."},
+    {"route": "omarchy hw nvidia gsp", "name": "nvidia gsp", "summary": "Detect whether the computer has an NVIDIA GPU with GSP firmware (Turing or newer)."},
+    {"route": "omarchy hw nvidia without gsp", "name": "nvidia without gsp", "summary": "Detect whether the computer has an NVIDIA GPU without GSP firmware (Maxwell/Pascal/Volta)."},
+    {"route": "omarchy hw platform", "name": "platform", "summary": "Print the hardware platform: x86, aarch64, aarch64-apple, aarch64-qualcomm, aarch64-n1x or aarch64-gb10."},
+    {"route": "omarchy hw razer", "name": "razer", "summary": "Detect whether the computer is a Razer laptop."},
+    {"route": "omarchy hw recover internal monitor", "name": "recover internal monitor", "summary": "Clear the internal-monitor-disable toggle if no external display is connected."},
+    {"route": "omarchy hw software rendering", "name": "software rendering", "summary": "Detect whether Hyprland renders on the CPU (llvmpipe or softpipe) instead of a GPU", "args": "[--print]"},
+    {"route": "omarchy hw surface", "name": "surface", "summary": "Detect whether the computer is a Microsoft Surface device."},
+    {"route": "omarchy hw touchpad", "name": "touchpad", "summary": "Print the detected Hyprland touchpad or trackpad device name"},
+    {"route": "omarchy hw touchscreen", "name": "touchscreen", "summary": "Print the detected Hyprland touchscreen or tablet device name"},
+    {"route": "omarchy hw vm", "name": "vm", "summary": "Returns true when running in a virtual machine."},
+    {"route": "omarchy hw vulkan", "name": "vulkan", "summary": "Detect whether Vulkan is available."},
+    {"route": "omarchy hw webcam", "name": "webcam", "summary": "Check whether a webcam is available"},
+    {"route": "omarchy hw x86", "name": "x86", "summary": "Detect whether the CPU is x86_64."}
+  ]},
+  {"name": "hyprland", "commands": [
+    {"route": "omarchy hyprland corners", "name": "corners", "summary": "Show or set window corners: theme, sharp, or rounded", "args": "[theme|sharp|rounded]", "examples": ["omarchy hyprland corners", "omarchy hyprland corners rounded"]},
+    {"route": "omarchy hyprland focus app", "name": "focus app", "summary": "Focus a Hyprland window by application identity", "args": "<app-name>", "examples": ["omarchy hyprland focus app Slack"]},
+    {"route": "omarchy hyprland monitor focused", "name": "monitor focused", "summary": "Print the name of the currently focused Hyprland monitor."},
+    {"route": "omarchy hyprland monitor focused apple", "name": "monitor focused apple", "summary": "Return success if the focused or named Hyprland monitor is an Apple display.", "args": "[monitor]"},
+    {"route": "omarchy hyprland monitor internal", "name": "monitor internal", "summary": "Enable, disable, toggle, or recover the internal laptop display", "args": "<on|off|toggle|recover>"},
+    {"route": "omarchy hyprland monitor internal mirror", "name": "monitor internal mirror", "summary": "Enable, disable, toggle, or recover mirroring the internal display to every external monitor", "args": "<on|off|toggle|recover>"},
+    {"route": "omarchy hyprland monitor laptop", "name": "monitor laptop", "summary": "Print the name of the built-in laptop display, including disabled outputs."},
+    {"route": "omarchy hyprland monitor resolution", "name": "monitor resolution", "summary": "Show or set a Hyprland monitor's resolution (the focused one by default)", "args": "[--monitor NAME] [WIDTHxHEIGHT[@RATE]]", "examples": ["omarchy hyprland monitor resolution", "omarchy hyprland monitor resolution 3840x2160", "omarchy hyprland monitor resolution --monitor DP-2 2560x1440@144"]},
+    {"route": "omarchy hyprland monitor rotate", "name": "monitor rotate", "summary": "Show or set a Hyprland monitor's rotation (the focused one by default)", "args": "[--monitor NAME] [0|90|180|270]", "examples": ["omarchy hyprland monitor rotate", "omarchy hyprland monitor rotate 90", "omarchy hyprland monitor rotate --monitor DP-2 270"]},
+    {"route": "omarchy hyprland monitor scaling", "name": "monitor scaling", "summary": "Show, set, or adjust a Hyprland monitor's scaling (the focused one by default)", "args": "[--monitor NAME] [up|down|SCALE]", "examples": ["omarchy hyprland monitor scaling", "omarchy hyprland monitor scaling 1.6", "omarchy hyprland monitor scaling up", "omarchy hyprland monitor scaling --monitor DP-2 2"]},
+    {"route": "omarchy hyprland toggle", "name": "toggle", "summary": "Toggle permanent Hyprland flags by copying them into a directory that's sourced entirely.", "args": "<flag-name> [on|off|toggle]"},
+    {"route": "omarchy hyprland toggle disabled", "name": "toggle disabled", "summary": "Check if a Hyprland toggle is currently disabled (missing).", "args": "<flag-name>"},
+    {"route": "omarchy hyprland toggle enabled", "name": "toggle enabled", "summary": "Check if a Hyprland toggle is currently enabled.", "args": "<flag-name>"},
+    {"route": "omarchy hyprland window close all", "name": "window close all", "summary": "Close all open windows", "args": "[--wait]"},
+    {"route": "omarchy hyprland window gaps toggle", "name": "window gaps toggle", "summary": "Toggles the window gaps globally between no gaps and the default."},
+    {"route": "omarchy hyprland window minimize", "name": "window minimize", "summary": "Minimize a window to the dock", "args": "[window-address]"},
+    {"route": "omarchy hyprland window pop", "name": "window pop", "summary": "Toggle to pop-out a tile to stay fixed on a display basis.", "args": "[width height x y]"},
+    {"route": "omarchy hyprland window single square aspect toggle", "name": "window single square aspect toggle", "summary": "Toggle single-window square aspect ratio."},
+    {"route": "omarchy hyprland window tile", "name": "window tile", "summary": "Tile a floating window", "args": "[window-address]"},
+    {"route": "omarchy hyprland window tiled fullscreen toggle", "name": "window tiled fullscreen toggle", "summary": "Toggle tiled fullscreen for the focused Hyprland window"},
+    {"route": "omarchy hyprland window transparency", "name": "window transparency", "summary": "Show or set how see-through windows are: opaque, transparent, or glassy", "args": "[opaque|transparent|glassy]", "examples": ["omarchy hyprland window transparency", "omarchy hyprland window transparency glassy"]},
+    {"route": "omarchy hyprland window transparency toggle", "name": "window transparency toggle", "summary": "Toggles transparency for the currently focused window."},
+    {"route": "omarchy hyprland window width", "name": "window width", "summary": "Save or restore the focused Hyprland window width", "args": "<save|restore>", "examples": ["omarchy hyprland window width save", "omarchy-hyprland-window-width restore"]},
+    {"route": "omarchy hyprland workspace layout current", "name": "workspace layout current", "summary": "Print the layout of a workspace: dwindle, floating, or scrolling", "args": "[workspace-id]"},
+    {"route": "omarchy hyprland workspace layout default", "name": "workspace layout default", "summary": "Show or set the layout of workspaces without one of their own: dwindle, floating, or scrolling", "args": "[dwindle|floating|scrolling]", "examples": ["omarchy hyprland workspace layout default", "omarchy hyprland workspace layout default scrolling"]},
+    {"route": "omarchy hyprland workspace layout toggle", "name": "workspace layout toggle", "summary": "Cycle the current active workspace through the dwindle, floating, and scrolling layouts, or set one", "args": "[back|dwindle|floating|scrolling]"}
+  ]},
+  {"name": "icons", "commands": [
+    {"route": "omarchy icons current", "name": "current", "summary": "Show current icon set"},
+    {"route": "omarchy icons extras", "name": "extras", "summary": "List the user-installed icon sets that came from a git clone"},
+    {"route": "omarchy icons install", "name": "install", "summary": "Install an icon set from a git repository", "args": "[git-repo-url]", "examples": ["omarchy icons install git@github.com:example/omarchy-example-icons.git"]},
+    {"route": "omarchy icons list", "name": "list", "summary": "List available icon sets"},
+    {"route": "omarchy icons remove", "name": "remove", "summary": "Remove a user-installed icon set", "args": "[icon-set-name]", "examples": ["omarchy icons remove \"Example\""]},
+    {"route": "omarchy icons set", "name": "set", "summary": "Apply an icon set", "args": "<icon-set-name>", "examples": ["omarchy icons list", "omarchy icons set \"Original\""]},
+    {"route": "omarchy icons switcher", "name": "switcher", "summary": "Open the Omarchy icon set switcher"},
+    {"route": "omarchy icons update", "name": "update", "summary": "Update user-installed git icon sets"}
+  ]},
+  {"name": "install", "commands": [
+    {"route": "omarchy install ai chatgpt", "name": "ai chatgpt", "summary": "Install the ChatGPT desktop app", "requires_sudo": true},
+    {"route": "omarchy install ai claude", "name": "ai claude", "summary": "Install the Claude desktop app", "requires_sudo": true},
+    {"route": "omarchy install ai cli", "name": "ai cli", "summary": "Install a coding agent's CLI", "args": "[--check|--package] <agent>", "examples": ["omarchy install ai cli claude", "omarchy install ai cli --check codex"], "requires_sudo": true},
+    {"route": "omarchy install ai herdr", "name": "ai herdr", "summary": "Install the Herdr desktop app from its official installer"},
+    {"route": "omarchy install ai hermes", "name": "ai hermes", "summary": "Install the Hermes desktop app", "requires_sudo": true},
+    {"route": "omarchy install ai openclaw", "name": "ai openclaw", "summary": "Install the OpenClaw agent platform and its Control UI web app", "requires_sudo": true},
+    {"route": "omarchy install ai t3 code", "name": "ai t3 code", "summary": "Install T3 Code and point it at the Omarchy palette", "args": "[stable|nightly] [--no-launch]", "requires_sudo": true},
+    {"route": "omarchy install and launch", "name": "and launch", "summary": "Install a packaged app and launch it once it finishes", "args": "<display-name> <packages> <desktop-id>", "examples": ["omarchy install and launch 'Grok Build' cursor-bin cursor"]},
+    {"route": "omarchy install app", "name": "app", "summary": "Install a packaged app, surfacing the install in a floating terminal", "args": "<display-name> <packages>", "examples": ["omarchy install app 'LM Studio' lmstudio-bin"]},
+    {"route": "omarchy install browser", "name": "browser", "summary": "Install a supported browser", "args": "<chromium|chrome|brave|brave-origin|edge|firefox|zen|ladybird>", "examples": ["omarchy install browser chromium", "omarchy install browser firefox"]},
+    {"route": "omarchy install camera", "name": "camera", "summary": "Let Chromium use the cameras of Snapdragon and Intel IPU7 laptops"},
+    {"route": "omarchy install chromium claude", "name": "chromium claude", "summary": "Install the Claude extension for Chromium-based browsers", "requires_sudo": true},
+    {"route": "omarchy install chromium copy url", "name": "chromium copy url", "summary": "Install the native messaging host for the Copy URL Chromium extension"},
+    {"route": "omarchy install chromium ytdlp", "name": "chromium ytdlp", "summary": "Install the native messaging host for the yt-dlp Chromium extension"},
+    {"route": "omarchy install cli basecamp", "name": "cli basecamp", "summary": "Install the Basecamp CLI and set it up", "requires_sudo": true},
+    {"route": "omarchy install cli hey", "name": "cli hey", "summary": "Install the HEY CLI and set it up", "requires_sudo": true},
+    {"route": "omarchy install dev-env", "name": "dev-env", "summary": "Install a supported development environment", "args": "<ruby|node|bun|deno|go|laravel|symfony|php|python|elixir|phoenix|rust|java|zig|ocaml|dotnet|clojure|scala>", "examples": ["omarchy install dev-env ruby", "omarchy install dev-env node"], "aliases": ["omarchy install dev env"], "requires_sudo": true},
+    {"route": "omarchy install dictation hex", "name": "dictation hex", "summary": "Install and configure Hex dictation", "requires_sudo": true},
+    {"route": "omarchy install dictation superwhisper", "name": "dictation superwhisper", "summary": "Install and configure Superwhisper dictation", "args": "[--background]", "requires_sudo": true},
+    {"route": "omarchy install dictation voxtype", "name": "dictation voxtype", "summary": "Install and configure Voxtype dictation", "requires_sudo": true},
+    {"route": "omarchy install docker dbs", "name": "docker dbs", "summary": "Install one of the supported databases in a Docker container with the suitable development options.", "requires_sudo": true},
+    {"route": "omarchy install editor emacs", "name": "editor emacs", "summary": "Install Emacs with Omarchy theme and font integration via the omarchy-emacs AUR package"},
+    {"route": "omarchy install editor helix", "name": "editor helix", "summary": "Install Helix and configure it to use the current Omarchy theme"},
+    {"route": "omarchy install editor vscode", "name": "editor vscode", "summary": "Install VS Code and configure Omarchy defaults for secrets, updates, and theme"},
+    {"route": "omarchy install editor zed", "name": "editor zed", "summary": "Install Zed Editor and configure it with the current Omarchy theme"},
+    {"route": "omarchy install font", "name": "font", "summary": "Install a Nerd Font package and switch the system to it", "args": "<display-name> <package> <family>", "examples": ["omarchy install font 'Cascadia Mono' ttf-cascadia-mono-nerd 'CaskaydiaMono Nerd Font'"]},
+    {"route": "omarchy install gaming battlenet", "name": "gaming battlenet", "summary": "Install Battle.net standalone via umu-launcher + GE-Proton (no Steam, no Lutris, no Heroic).", "requires_sudo": true},
+    {"route": "omarchy install gaming epic", "name": "gaming epic", "summary": "Install the Epic Games Launcher with graphics drivers.", "requires_sudo": true},
+    {"route": "omarchy install gaming geforce-now", "name": "gaming geforce-now", "summary": "Install and launch Geforce Now.", "aliases": ["omarchy install gaming geforce now"]},
+    {"route": "omarchy install gaming gpu-lib32", "name": "gaming gpu-lib32", "summary": "Install lib32 graphics drivers (Vulkan + NVIDIA) for any detected GPUs.", "aliases": ["omarchy install gaming gpu lib32"], "requires_sudo": true},
+    {"route": "omarchy install gaming heroic", "name": "gaming heroic", "summary": "Install Heroic Games Launcher (Epic, GOG, Amazon Prime Gaming) with graphics drivers.", "requires_sudo": true},
+    {"route": "omarchy install gaming lutris", "name": "gaming lutris", "summary": "Install Lutris with Wine + DXVK for running Windows games (Battle.net, EA, Ubisoft Connect, etc.)", "requires_sudo": true},
+    {"route": "omarchy install gaming retroarch", "name": "gaming retroarch", "summary": "Install RetroArch with the full libretro core set plus FBNeo and a ~/Games ROM directory."},
+    {"route": "omarchy install gaming steam", "name": "gaming steam", "summary": "Install Steam and graphics drivers selected for this system", "requires_sudo": true},
+    {"route": "omarchy install gaming tools", "name": "gaming tools", "summary": "Install gaming performance tools (MangoHud, Gamescope, GameMode).", "requires_sudo": true},
+    {"route": "omarchy install gaming xbox-cloud", "name": "gaming xbox-cloud", "summary": "Install Xbox Cloud Gaming as a web app and launch it.", "aliases": ["omarchy install gaming xbox cloud"]},
+    {"route": "omarchy install gaming xbox-controllers", "name": "gaming xbox-controllers", "summary": "Install support for using Xbox controllers with Steam/RetroArch/etc.", "aliases": ["omarchy install gaming xbox controllers"], "requires_sudo": true},
+    {"route": "omarchy install hermes cli", "name": "hermes cli", "summary": "Install Hermes Desktop for the default agent; its runtime provides the hermes command", "args": "<--check|--now|--retire-mise>", "examples": ["omarchy install hermes cli --now", "omarchy install hermes cli --check"], "requires_sudo": true},
+    {"route": "omarchy install openclaw cli", "name": "openclaw cli", "summary": "Install OpenClaw for the default agent as the self-updating copy under ~/.openclaw", "args": "<--check|--now>", "examples": ["omarchy install openclaw cli --now", "omarchy install openclaw cli --check"], "requires_sudo": true},
+    {"route": "omarchy install preinstalls", "name": "preinstalls", "summary": "Restore the preinstalled Omarchy applications (web apps, TUIs, and selected packages).", "requires_sudo": true},
+    {"route": "omarchy install service 1password", "name": "service 1password", "summary": "Install 1Password and its browser extension.", "requires_sudo": true},
+    {"route": "omarchy install service dropbox", "name": "service dropbox", "summary": "Install and start the Dropbox service. Must then be authenticated via the web.", "requires_sudo": true},
+    {"route": "omarchy install service microsoft", "name": "service microsoft", "summary": "Install Microsoft Outlook, Word, Excel, PowerPoint, Teams, and OneDrive as web apps."},
+    {"route": "omarchy install service nordvpn", "name": "service nordvpn", "summary": "Install the NordVPN service with optional GUI.", "requires_sudo": true},
+    {"route": "omarchy install service once", "name": "service once", "summary": "Install the ONCE service, enable its background service, and launch the TUI.", "requires_sudo": true},
+    {"route": "omarchy install service signal", "name": "service signal", "summary": "Install Signal and launch it.", "requires_sudo": true},
+    {"route": "omarchy install service sunshine", "name": "service sunshine", "summary": "Install Sunshine and open Moonlight streaming ports for LAN and Tailscale.", "requires_sudo": true},
+    {"route": "omarchy install service tailscale", "name": "service tailscale", "summary": "Install the Tailscale mesh VPN service and a web app for the Tailscale Admin Console.", "requires_sudo": true},
+    {"route": "omarchy install terminal", "name": "terminal", "summary": "Install one of the approved terminals and set it as the default for Omarchy (Super + Return etc).", "args": "<alacritty|foot|ghostty|kitty>", "requires_sudo": true},
+    {"route": "omarchy install video decode", "name": "video decode", "summary": "Let Chromium decode video on the video chip of Snapdragon laptops"}
+  ]},
+  {"name": "kernel", "commands": [
+    {"route": "omarchy kernel", "name": "kernel", "summary": "Show, list, or set the kernel that boots by default", "args": "[get|list|set <kernel>]", "examples": ["omarchy kernel", "omarchy kernel list", "omarchy kernel set linux-omarchy"], "requires_sudo": true}
+  ]},
+  {"name": "language", "commands": [
+    {"route": "omarchy language", "name": "language", "summary": "Show or set the Omarchy language and the session's locale", "args": "[<code>|list|locale [<code>]|seed <code>]", "examples": ["omarchy language", "omarchy language da", "omarchy language list"]}
+  ]},
+  {"name": "launch", "commands": [
+    {"route": "omarchy launch 1password", "name": "1password", "summary": "Launch 1Password or start its installer when missing."},
+    {"route": "omarchy launch about", "name": "about", "summary": "Launch the fastfetch TUI that gives information about the current system."},
+    {"route": "omarchy launch battlenet", "name": "battlenet", "summary": "Launch the installed Battle.net client via umu-launcher + GE-Proton.", "args": "[--with-mangohud]", "examples": ["omarchy launch battlenet", "omarchy launch battlenet --with-mangohud"]},
+    {"route": "omarchy launch browser", "name": "browser", "summary": "Launch the default browser as determined by xdg-settings.", "args": "[url]"},
+    {"route": "omarchy launch discord community", "name": "discord community", "summary": "Open the Omarchy Discord community in the Discord app or a browser."},
+    {"route": "omarchy launch editor", "name": "editor", "summary": "Launch the default editor selected via Omarchy defaults.", "args": "[--inline|--terminal] <path>"},
+    {"route": "omarchy launch files", "name": "files", "summary": "Launch Files"},
+    {"route": "omarchy launch files cwd", "name": "files cwd", "summary": "Launch Files in the active terminal's current directory"},
+    {"route": "omarchy launch floating terminal with presentation", "name": "floating terminal with presentation", "summary": "Launch a floating terminal with the Omarchy presentation wrapper", "args": "<command>"},
+    {"route": "omarchy launch manual", "name": "manual", "summary": "Open the Omarchy manual in the current language"},
+    {"route": "omarchy launch openclaw", "name": "openclaw", "summary": "Open the OpenClaw Control UI (or its terminal UI with --tui), onboarding or starting the gateway first when needed.", "args": "[--tui [--message <text>]]"},
+    {"route": "omarchy launch or focus", "name": "or focus", "summary": "Launch an app or focus an existing window matching a pattern", "args": "<window-pattern> [<launch-command>|-- <command> [args...]]"},
+    {"route": "omarchy launch or focus tui", "name": "or focus tui", "summary": "Launch a TUI or focus an existing terminal window for it", "args": "[--app-id=<app-id>] <command> [args...]"},
+    {"route": "omarchy launch or focus webapp", "name": "or focus webapp", "summary": "Launch or focus on a given web app identified by the window-pattern.", "args": "<window-pattern> <url-and-flags...>"},
+    {"route": "omarchy launch screensaver", "name": "screensaver", "summary": "Launch the Omarchy screensaver on every display.", "args": "[force] [options]"},
+    {"route": "omarchy launch signal", "name": "signal", "summary": "Launch Signal or start its installer when missing."},
+    {"route": "omarchy launch spotify", "name": "spotify", "summary": "Launch or focus Spotify, preferring a natively installed client over the web app."},
+    {"route": "omarchy launch terminal", "name": "terminal", "summary": "Launch a terminal in the active terminal's current directory", "args": "[--pid=<terminal-pid>] [--dir=<dir>] [command...]"},
+    {"route": "omarchy launch terminal herdr", "name": "terminal herdr", "summary": "Focus the herdr terminal, or launch one attached to the persistent session"},
+    {"route": "omarchy launch terminal tmux", "name": "terminal tmux", "summary": "Launch or attach to the Work tmux session in a terminal"},
+    {"route": "omarchy launch tui", "name": "tui", "summary": "Launch a TUI command in the default terminal with Omarchy styling", "args": "[--app-id=<app-id>] [--title=<title>] <command> [args...]"},
+    {"route": "omarchy launch versions", "name": "versions", "summary": "List the package version of every app in the launcher"},
+    {"route": "omarchy launch webapp", "name": "webapp", "summary": "Launch a URL as a web app in the default supported browser", "args": "<url>"}
+  ]},
+  {"name": "menu", "commands": [
+    {"route": "omarchy menu", "name": "menu", "summary": "Control the Omarchy menu (toggle / summon / close / refresh)", "args": "[toggle|summon|close|refresh|ping] [route]", "examples": ["omarchy menu", "omarchy menu toggle system", "omarchy menu summon appearance.theme", "omarchy menu refresh"]},
+    {"route": "omarchy menu clipboard", "name": "clipboard", "summary": "Launch the clipboard manager", "examples": ["omarchy menu clipboard"]},
+    {"route": "omarchy menu emoji", "name": "emoji", "summary": "Launch emojis", "examples": ["omarchy menu emoji"]},
+    {"route": "omarchy menu file", "name": "file", "summary": "Pick a file from a menu", "args": "label paths formats [menu args...]", "examples": ["omarchy menu file \"Select image\" \"$HOME/Pictures\" \"jpg png webp\"", "omarchy-menu-file \"Select media\" \"$HOME/Pictures:$HOME/Videos\" \"jpg png mp4 mov\" --width 800"]},
+    {"route": "omarchy menu herdr keybindings", "name": "herdr keybindings", "summary": "Display annotated Herdr keybindings using an interactive search menu.", "args": "[--print|-p] [--config <path>]"},
+    {"route": "omarchy menu images", "name": "images", "summary": "Open a generic image selector menu", "args": "[--selected <image>] [--print-name] [--show-labels] [--filterable] [--lazy-thumbnails] [--preload] [--prepare-only] [--cache-only] [--print-rows] <image-dir>..."},
+    {"route": "omarchy menu input", "name": "input", "summary": "Prompt for text input from a menu", "args": "prompt [menu args...]", "examples": ["omarchy menu input Reminder", "omarchy-menu-input \"Reminder in minutes\" --width 400"]},
+    {"route": "omarchy menu keybindings", "name": "keybindings", "summary": "Display Hyprland keybindings defined in your configuration using an interactive search menu."},
+    {"route": "omarchy menu plugin", "name": "plugin", "summary": "Pick a shell plugin to enable, disable, clone, or remove", "args": "<enable|disable|clone|remove>"},
+    {"route": "omarchy menu region", "name": "region", "summary": "Pick how dates, times, numbers and units are written", "aliases": ["omarchy menu region formats"]},
+    {"route": "omarchy menu select", "name": "select", "summary": "Pick one or multiple options from a menu", "args": "prompt [option...] [-- --multiple --selected <value> --on-change <command-json> --change-key <key> --width <pixels> --maxheight <pixels>]", "examples": ["omarchy menu select Format jpg png", "omarchy-menu-select Resolution 4k 1080p 720p -- --width 400"]},
+    {"route": "omarchy menu timezone", "name": "timezone", "summary": "Select and set the system timezone"},
+    {"route": "omarchy menu tmux keybindings", "name": "tmux keybindings", "summary": "Display annotated Tmux keybindings using an interactive search menu.", "args": "[--print|-p] [--config <path>]"}
+  ]},
+  {"name": "migrate", "commands": [
+    {"route": "omarchy migrate", "name": "migrate", "summary": "Run pending Omarchy migrations.", "args": "[--pending]"},
+    {"route": "omarchy migrate notify", "name": "notify", "summary": "Notify the user when Omarchy has pending migrations"}
+  ]},
+  {"name": "models", "commands": [
+    {"route": "omarchy models", "name": "models", "summary": "Run open models on this machine for your agents", "args": "use <best|recipe> [text|image|video|music] | list [--json] | status [--json] | start [recipe] | stop [--unless-used] [recipe...] | hold <recipe...> | update [recipe] | remove <recipe> | share [--off] [recipe] | network [--json] | pair <host> [recipe] | forget <host> | logs [-n <lines>] [recipe] | link [setup <peer>]", "examples": ["omarchy models use best text", "omarchy models use best image", "omarchy models use qwen3.8-27b-gufo", "omarchy models stop", "omarchy-models use --help"]}
+  ]},
+  {"name": "monitor", "commands": [
+    {"route": "omarchy monitor state", "name": "state", "summary": "Print monitor panel state for the shell"}
+  ]},
+  {"name": "n1x", "commands": [
+    {"route": "omarchy n1x probe", "name": "probe", "summary": "Record N1x hardware and boot evidence to /var/log/omarchy-n1x-probe.log, on demand.", "requires_sudo": true}
+  ]},
+  {"name": "network", "commands": [
+    {"route": "omarchy network band", "name": "band", "summary": "Show or pin the Wi-Fi band for the active connection", "args": "[auto|2.4|5|6]", "examples": ["omarchy network band", "omarchy network band 5", "omarchy network band auto"]},
+    {"route": "omarchy network captive portal", "name": "captive portal", "summary": "Open a captive portal's sign-in window, pausing any Tailscale exit node until online", "args": "<url>"},
+    {"route": "omarchy network ethernet", "name": "ethernet", "summary": "Control wired Ethernet interfaces, profiles, DHCP, and static IPv4", "args": "status [--json] | list [--json] | connect [<interface-or-profile>] [--json] | disconnect [interface] [--json] | dhcp [<interface-or-profile>] [--json] | static <ip/prefix> --gateway <gw> [--dns <ip,...>] [<interface-or-profile>] | forget <profile-or-uuid> [--json]", "examples": ["omarchy network ethernet status", "omarchy network ethernet connect", "omarchy network ethernet static 192.168.1.50/24 --gateway 192.168.1.1 --dns 1.1.1.1", "omarchy network ethernet dhcp"]},
+    {"route": "omarchy network password", "name": "password", "summary": "Print the active Wi-Fi connection's password", "args": "<interface>"},
+    {"route": "omarchy network qr", "name": "qr", "summary": "Generate a Wi-Fi QR matrix for the shell", "args": "[--meta] [interface]"},
+    {"route": "omarchy network speedtest", "name": "speedtest", "summary": "Measure live internet speed for one direction", "args": "[down|up]"},
+    {"route": "omarchy network status", "name": "status", "summary": "Print active network status for the shell", "args": "[--verbose]"},
+    {"route": "omarchy network wifi", "name": "wifi", "summary": "Control Wi-Fi radio, networks, connections, and band", "args": "status [--json] | on|off|toggle [--json] | list [--rescan] [--known] [--json] | scan [--json] | connect <ssid> [options] | disconnect [interface] | forget <ssid-or-uuid> | password [interface] | band [auto|2.4|5|6] [--json]", "examples": ["omarchy network wifi status", "omarchy network wifi list --rescan", "omarchy network wifi connect \"MyWiFi\" --password-stdin", "omarchy network wifi band 5"]}
+  ]},
+  {"name": "notification", "commands": [
+    {"route": "omarchy notification battery", "name": "battery", "summary": "Show the current battery status notification"},
+    {"route": "omarchy notification dismiss", "name": "dismiss", "summary": "Dismiss a notification by summary substring. Used by the first-run notifications to dismiss them after clicking for action.", "args": "<summary>"},
+    {"route": "omarchy notification send", "name": "send", "summary": "Send an Omarchy desktop notification", "args": "[--app-name <app-name>] [-g <glyph>] [-u <low|normal|critical>] [-i <icon>] [-t <ms>] [-r <id>] [-p] [--transient] [--sticky] [--image <path-or-uri>] <headline> [description] [--exec <program> [args...] | --action <label> <program> [words...]... [--with <args...>]]", "examples": ["omarchy notification send \"Reminder\" \"5 minutes are up\" -g 󰢌"]},
+    {"route": "omarchy notification time", "name": "time", "summary": "Show the current time and date notification"},
+    {"route": "omarchy notification weather", "name": "weather", "summary": "Toggle the current weather panel"}
+  ]},
+  {"name": "nvim", "commands": [
+    {"route": "omarchy nvim refresh", "name": "refresh", "summary": "Setup/refresh script for omarchy-nvim"},
+    {"route": "omarchy nvim setup", "name": "setup", "summary": "Setup/refresh script for omarchy-nvim"}
+  ]},
+  {"name": "openclaw", "commands": [
+    {"route": "omarchy openclaw onboard", "name": "onboard", "summary": "Run OpenClaw's setup wizard the way Omarchy needs it: in the terminal, installing the gateway as a user service, and returning when it is done."}
+  ]},
+  {"name": "osd", "commands": [
+    {"route": "omarchy osd", "name": "osd", "summary": "Show the Omarchy Quickshell on-screen display", "args": "[-i|--icon <icon>] [-m|--message <text>] [-p|--progress <0-100>] [-d|--duration <ms>]", "examples": ["omarchy osd -i brightness -p 50", "omarchy osd -m \"Hello\""]}
+  ]},
+  {"name": "pkg", "commands": [
+    {"route": "omarchy pkg add", "name": "add", "summary": "Install Arch packages if they are missing", "args": "<packages...>", "examples": ["omarchy pkg add jq ripgrep"], "requires_sudo": true},
+    {"route": "omarchy pkg aur accessible", "name": "aur accessible", "summary": "Returns true if the AUR is up and available."},
+    {"route": "omarchy pkg aur add", "name": "aur add", "summary": "Add the named packages to the system from the AUR if they're missing. Returns false if it couldn't be done.", "args": "<packages...>"},
+    {"route": "omarchy pkg aur install", "name": "aur install", "summary": "Show a fuzzy-finder TUI for picking new AUR packages to install.", "requires_sudo": true},
+    {"route": "omarchy pkg drop", "name": "drop", "summary": "Remove all the named packages from the system if they're installed (otherwise ignore).", "args": "<packages...>", "requires_sudo": true},
+    {"route": "omarchy pkg install", "name": "install", "summary": "Show a fuzzy-finder TUI for picking new Arch and OPR packages to install.", "requires_sudo": true},
+    {"route": "omarchy pkg missing", "name": "missing", "summary": "Returns true if any of the named packages are missing from the system (or false if they're all there).", "args": "<packages...>"},
+    {"route": "omarchy pkg present", "name": "present", "summary": "Returns true if all of the named packages are installed on the system (or false if any of them are missing).", "args": "<packages...>"},
+    {"route": "omarchy pkg remove", "name": "remove", "summary": "Show a fuzzy-finder TUI for picking packages installed on the system to be removed.", "requires_sudo": true}
+  ]},
+  {"name": "plugin", "commands": [
+    {"route": "omarchy plugin add", "name": "add", "summary": "Add a shell plugin from git", "args": "[git-url] [--enable] [--yes]", "examples": ["omarchy plugin add https://github.com/acme/omarchy-weather.git --enable"], "aliases": ["omarchy plugin install"]},
+    {"route": "omarchy plugin clone", "name": "clone", "summary": "Clone a built-in Omarchy shell plugin into your own config", "args": "<source-id> [--edit]"},
+    {"route": "omarchy plugin disable", "name": "disable", "summary": "Disable a shell plugin", "args": "<id>"},
+    {"route": "omarchy plugin enable", "name": "enable", "summary": "Enable a shell plugin", "args": "<id> [placement]", "examples": ["omarchy plugin enable acme.weather --section right"]},
+    {"route": "omarchy plugin list", "name": "list", "summary": "List discovered shell plugins", "args": "[--json]"},
+    {"route": "omarchy plugin remove", "name": "remove", "summary": "Remove an installed shell plugin", "args": "[id] [--yes]", "aliases": ["omarchy plugin rm"]},
+    {"route": "omarchy plugin update", "name": "update", "summary": "Update installed git-managed plugins", "args": "[id] [--yes]"},
+    {"route": "omarchy plugin validate", "name": "validate", "summary": "Validate a plugin folder against the Omarchy plugin manifest schema", "args": "<plugin-folder>", "examples": ["omarchy plugin validate ./my-plugin"]}
+  ]},
+  {"name": "power", "commands": [
+    {"route": "omarchy power present", "name": "present", "summary": "Returns true if external power is connected."}
+  ]},
+  {"name": "powerprofiles", "commands": [
+    {"route": "omarchy powerprofiles init", "name": "init", "summary": "Set the correct power profile on boot based on current AC/battery state."},
+    {"route": "omarchy powerprofiles list", "name": "list", "summary": "Returns a list of all the available power profiles on the system.", "args": "[--active-state]"},
+    {"route": "omarchy powerprofiles set", "name": "set", "summary": "Set and remember the power profile for AC or battery use", "args": "[autodetect|ac|battery] [power-saver|balanced|performance]"}
+  ]},
+  {"name": "refresh", "commands": [
+    {"route": "omarchy refresh applications", "name": "applications", "summary": "Ensure default application launchers are installed."},
+    {"route": "omarchy refresh chromium", "name": "chromium", "summary": "Refresh the ~/.config/chromium-flags.conf file from the Omarchy defaults."},
+    {"route": "omarchy refresh config", "name": "config", "summary": "Copy a shipped user config from $OMARCHY_PATH/config into ~/.config (backs up your version).", "args": "<config-path>"},
+    {"route": "omarchy refresh dock", "name": "dock", "summary": "Reset the dock to the Omarchy default settings and pinned apps (backs up your shell.json)."},
+    {"route": "omarchy refresh herdr", "name": "herdr", "summary": "Overwrite the user herdr config with the Omarchy default and reload herdr."},
+    {"route": "omarchy refresh herdr app", "name": "herdr app", "summary": "Overwrite the Herdr desktop app's keys with the Omarchy default (backs up your version)."},
+    {"route": "omarchy refresh hyprland", "name": "hyprland", "summary": "Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the Omarchy defaults."},
+    {"route": "omarchy refresh hyprsunset", "name": "hyprsunset", "summary": "Overwrite the user config for hyprsunset with the Omarchy default and restart the service."},
+    {"route": "omarchy refresh limine", "name": "limine", "summary": "Overwrite the user config for the Limine bootloader and rebuild it.", "requires_sudo": true},
+    {"route": "omarchy refresh pacman", "name": "pacman", "summary": "Overwrite the package configuration for /etc/pacman with the Omarchy default of using its dedicated mirrors and repositories, then update all packages.", "requires_sudo": true},
+    {"route": "omarchy refresh shell", "name": "shell", "summary": "Reset shell.json to Omarchy defaults", "examples": ["omarchy refresh shell"]},
+    {"route": "omarchy refresh tmux", "name": "tmux", "summary": "Overwrite the user tmux config with the Omarchy default and reload tmux."}
+  ]},
+  {"name": "region", "commands": [
+    {"route": "omarchy region", "name": "region", "summary": "Show the region this machine was installed for: cn, or global without one (docs/regions.md)."},
+    {"route": "omarchy region formats", "name": "formats", "summary": "Show or set how dates, times, numbers and units are written", "args": "[<code>|list|default]", "examples": ["omarchy region formats", "omarchy region formats en-DK", "omarchy region formats default", "omarchy region formats list"]},
+    {"route": "omarchy region set", "name": "set", "summary": "Set this machine's edition: China or global (docs/regions.md)", "args": "<cn|global>", "examples": ["omarchy region set cn", "omarchy region set global"], "requires_sudo": true}
+  ]},
+  {"name": "reinstall", "commands": [
+    {"route": "omarchy reinstall", "name": "reinstall", "summary": "Reinstall Omarchy packages and reset default configs", "requires_sudo": true},
+    {"route": "omarchy reinstall configs", "name": "configs", "summary": "Reset Omarchy user configs and shipped defaults in $HOME (destructive)"},
+    {"route": "omarchy reinstall pkgs", "name": "pkgs", "summary": "Reinstall all default Omarchy packages from the stable channel, or on Apple Silicon the edge channel", "requires_sudo": true}
+  ]},
+  {"name": "reminder", "commands": [
+    {"route": "omarchy reminder", "name": "reminder", "summary": "Set and show lightweight desktop notification reminders", "args": "<minutes> [message] | -i|--interactive | show [-j|--json] | clear", "examples": ["omarchy reminder -i", "omarchy reminder 5", "omarchy reminder 30 \"Check the oven\"", "omarchy reminder show", "omarchy reminder show --json", "omarchy reminder clear"]}
+  ]},
+  {"name": "remove", "commands": [
+    {"route": "omarchy remove ai amp", "name": "ai amp", "summary": "Remove the Amp desktop app along with its configuration and caches.", "requires_sudo": true},
+    {"route": "omarchy remove ai antigravity", "name": "ai antigravity", "summary": "Remove the Antigravity desktop app along with its configuration and caches.", "requires_sudo": true},
+    {"route": "omarchy remove ai chatgpt", "name": "ai chatgpt", "summary": "Remove the ChatGPT desktop app along with its configuration and caches.", "requires_sudo": true},
+    {"route": "omarchy remove ai claude", "name": "ai claude", "summary": "Remove the Claude desktop app along with its configuration and caches.", "requires_sudo": true},
+    {"route": "omarchy remove ai cli", "name": "ai cli", "summary": "Remove a coding agent's CLI", "args": "<agent>", "examples": ["omarchy remove ai cli codex"], "requires_sudo": true},
+    {"route": "omarchy remove ai grok bot", "name": "ai grok bot", "summary": "Remove Grok Bot along with its settings and data.", "requires_sudo": true},
+    {"route": "omarchy remove ai hermes", "name": "ai hermes", "summary": "Remove the Hermes desktop app along with the Hermes runtime it installed.", "requires_sudo": true},
+    {"route": "omarchy remove ai lm studio", "name": "ai lm studio", "summary": "Remove LM Studio along with its configuration and every model it downloaded.", "requires_sudo": true},
+    {"route": "omarchy remove ai ollama", "name": "ai ollama", "summary": "Remove Ollama along with every model it pulled.", "requires_sudo": true},
+    {"route": "omarchy remove ai openclaw", "name": "ai openclaw", "summary": "Remove the OpenClaw agent platform along with its gateway service and web app.", "requires_sudo": true},
+    {"route": "omarchy remove ai perplexity", "name": "ai perplexity", "summary": "Remove the Perplexity desktop app along with its runtime caches.", "requires_sudo": true},
+    {"route": "omarchy remove ai t3 code", "name": "ai t3 code", "summary": "Remove T3 Code along with its configuration and workspaces.", "requires_sudo": true},
+    {"route": "omarchy remove browser", "name": "browser", "summary": "Remove a supported browser and clean up Omarchy browser defaults", "args": "<chrome|chromium|brave|brave-origin|edge|firefox|zen|ladybird>", "examples": ["omarchy remove browser firefox", "omarchy remove browser brave"], "requires_sudo": true},
+    {"route": "omarchy remove dev env", "name": "dev env", "summary": "Remove a development environment that was previously installed via omarchy-install-dev-env.", "args": "<ruby|node|bun|deno|go|php|laravel|symfony|python|elixir|phoenix|zig|rust|java|dotnet|ocaml|clojure|scala>", "requires_sudo": true},
+    {"route": "omarchy remove dictation hex", "name": "dictation hex", "summary": "Remove Hex dictation", "requires_sudo": true},
+    {"route": "omarchy remove dictation superwhisper", "name": "dictation superwhisper", "summary": "Remove Superwhisper dictation and its desktop integration", "requires_sudo": true},
+    {"route": "omarchy remove dictation voxtype", "name": "dictation voxtype", "summary": "Remove Voxtype dictation and its configuration", "requires_sudo": true},
+    {"route": "omarchy remove gaming battlenet", "name": "gaming battlenet", "summary": "Remove Battle.net, its Proton prefix, installed games, and desktop entry."},
+    {"route": "omarchy remove gaming epic", "name": "gaming epic", "summary": "Remove the Epic Games Launcher and its settings, caches, and game Wine prefixes (with any saves kept only there).", "requires_sudo": true},
+    {"route": "omarchy remove gaming geforce-now", "name": "gaming geforce-now", "summary": "Remove the GeForce NOW Flatpak app and its data.", "aliases": ["omarchy remove gaming geforce now"]},
+    {"route": "omarchy remove gaming heroic", "name": "gaming heroic", "summary": "Remove Heroic Games Launcher and its game libraries, configs, and caches.", "requires_sudo": true},
+    {"route": "omarchy remove gaming lutris", "name": "gaming lutris", "summary": "Remove Lutris, Wine, umu-launcher, and all their configs and caches.", "requires_sudo": true},
+    {"route": "omarchy remove gaming minecraft", "name": "gaming minecraft", "summary": "Remove the Minecraft launcher along with its worlds, mods, and caches.", "requires_sudo": true},
+    {"route": "omarchy remove gaming moonlight", "name": "gaming moonlight", "summary": "Remove the Moonlight game streaming client along with its paired hosts and settings.", "requires_sudo": true},
+    {"route": "omarchy remove gaming retroarch", "name": "gaming retroarch", "summary": "Remove RetroArch, all libretro cores, and its config/saves. Leaves ~/Games/roms and ~/Games/bios alone.", "requires_sudo": true},
+    {"route": "omarchy remove gaming steam", "name": "gaming steam", "summary": "Remove Steam and all of its game libraries, configs, and caches.", "requires_sudo": true},
+    {"route": "omarchy remove gaming tools", "name": "gaming tools", "summary": "Remove gaming performance tools (MangoHud, Gamescope, GameMode).", "requires_sudo": true},
+    {"route": "omarchy remove gaming xbox cloud", "name": "gaming xbox cloud", "summary": "Remove the Xbox Cloud Gaming web app."},
+    {"route": "omarchy remove gaming xbox-controllers", "name": "gaming xbox-controllers", "summary": "Remove the xpadneo Xbox controller driver and its module config.", "aliases": ["omarchy remove gaming xbox controllers"], "requires_sudo": true},
+    {"route": "omarchy remove preinstalls", "name": "preinstalls", "summary": "Remove preinstalled Omarchy applications (web apps, TUIs, and selected packages)."},
+    {"route": "omarchy remove security fido2", "name": "security fido2", "summary": "Remove FIDO2 authentication from sudo and polkit", "requires_sudo": true},
+    {"route": "omarchy remove security fingerprint", "name": "security fingerprint", "summary": "Remove fingerprint authentication from sudo, polkit, and lock screen", "requires_sudo": true},
+    {"route": "omarchy remove security sshd", "name": "security sshd", "summary": "Disable the OpenSSH server, remove standard firewall rules, and optionally remove authorized keys", "requires_sudo": true},
+    {"route": "omarchy remove security sudoless docker", "name": "security sudoless docker", "summary": "Disable sudoless Docker by removing your user from the docker group", "requires_sudo": true},
+    {"route": "omarchy remove service 1password", "name": "service 1password", "summary": "Remove 1Password and its browser extension along with its local data.", "requires_sudo": true},
+    {"route": "omarchy remove service dropbox", "name": "service dropbox", "summary": "Remove Dropbox and its bar plugin.", "requires_sudo": true},
+    {"route": "omarchy remove service microsoft", "name": "service microsoft", "summary": "Remove the Microsoft Outlook, Word, Excel, PowerPoint, Teams, and OneDrive web apps."},
+    {"route": "omarchy remove service ssh agent", "name": "service ssh agent", "summary": "Disable the gcr-ssh-agent SSH agent and its environment override."},
+    {"route": "omarchy remove service sunshine", "name": "service sunshine", "summary": "Remove Sunshine and close Omarchy-managed Moonlight streaming ports.", "requires_sudo": true},
+    {"route": "omarchy remove service tailscale", "name": "service tailscale", "summary": "Remove Tailscale and its bar plugin.", "requires_sudo": true}
+  ]},
+  {"name": "restart", "commands": [
+    {"route": "omarchy restart app", "name": "app", "summary": "Restart an application by killing it and relaunching via uwsm.", "args": "<application-name> [application-args...]"},
+    {"route": "omarchy restart audio", "name": "audio", "summary": "Restart audio services and recover stuck USB audio devices.", "examples": ["omarchy restart audio", "omarchy-restart-audio"]},
+    {"route": "omarchy restart bluetooth", "name": "bluetooth", "summary": "Unblock and restart the bluetooth service."},
+    {"route": "omarchy restart browser", "name": "browser", "summary": "Restart the browser kept running hidden, unless its windows are open", "args": "[--quiet|--force]"},
+    {"route": "omarchy restart btop", "name": "btop", "summary": "Reload btop configuration (used by the Omarchy theme switching)."},
+    {"route": "omarchy restart helix", "name": "helix", "summary": "Reload Helix configuration"},
+    {"route": "omarchy restart herdr", "name": "herdr", "summary": "Reload herdr if running with the latest configuration"},
+    {"route": "omarchy restart hyprctl", "name": "hyprctl", "summary": "Reload the Hyprland configuration, from inside or outside the session."},
+    {"route": "omarchy restart hyprsunset", "name": "hyprsunset", "summary": "Restart the hyprsunset service (used for blue light filtering/night light)."},
+    {"route": "omarchy restart opencode", "name": "opencode", "summary": "Reload opencode configuration (used by the Omarchy theme switching)."},
+    {"route": "omarchy restart shell", "name": "shell", "summary": "Restart the Omarchy shell", "examples": ["omarchy restart shell"]},
+    {"route": "omarchy restart terminal", "name": "terminal", "summary": "Reload supported terminal emulators after config changes"},
+    {"route": "omarchy restart tmux", "name": "tmux", "summary": "Restart tmux if running with the latest configuration"},
+    {"route": "omarchy restart trackpad", "name": "trackpad", "summary": "Reset the trackpad by unbinding and rebinding its driver.", "requires_sudo": true},
+    {"route": "omarchy restart wifi", "name": "wifi", "summary": "Unblock and restart the Wi-Fi service."},
+    {"route": "omarchy restart xcompose", "name": "xcompose", "summary": "Restart the XCompose input method service (fcitx5) to apply new compose key settings."}
+  ]},
+  {"name": "rollcall", "commands": [
+    {"route": "omarchy rollcall", "name": "rollcall", "summary": "Check that this machine's hardware works: Wi-Fi, Bluetooth, audio, panel, touchpad, graphics, battery and services", "args": "[--json] [--list] [check...]", "examples": ["omarchy rollcall", "omarchy rollcall wifi bluetooth", "omarchy rollcall --json"]}
+  ]},
+  {"name": "runs", "commands": [
+    {"route": "omarchy runs browser", "name": "browser", "summary": "Returns true if a browser has windows open, web apps included."}
+  ]},
+  {"name": "setup", "commands": [
+    {"route": "omarchy setup factory reset", "name": "factory reset", "summary": "Factory-reset this machine back to its freshly-installed state", "examples": ["sudo omarchy-system-factory-reset"], "aliases": ["omarchy system factory reset"], "requires_sudo": true},
+    {"route": "omarchy setup git", "name": "git", "summary": "Set the name and email for your git commits, and sign in to GitHub", "args": "[--name <name>] [--email <email>]", "examples": ["omarchy setup git", "omarchy setup git --name \"Jane Doe\" --email jane@example.com"]},
+    {"route": "omarchy setup hostname", "name": "hostname", "summary": "Rename this computer, as it shows up on the network", "args": "[<name>]", "examples": ["omarchy setup hostname", "omarchy setup hostname workshop"]},
+    {"route": "omarchy setup input", "name": "input", "summary": "Select input methods for Japanese, Korean, or Chinese typing", "args": "[mozc|hangul|pinyin|chewing|cangjie5]", "examples": ["omarchy setup input", "omarchy setup input mozc"], "requires_sudo": true},
+    {"route": "omarchy setup keyboard", "name": "keyboard", "summary": "Select the keyboard layouts available for switching"},
+    {"route": "omarchy setup security fido2", "name": "security fido2", "summary": "Set up FIDO2 authentication for sudo and polkit", "requires_sudo": true},
+    {"route": "omarchy setup security fingerprint", "name": "security fingerprint", "summary": "Set up fingerprint authentication for sudo, polkit, and lock screen", "args": "[--terminal]", "requires_sudo": true},
+    {"route": "omarchy setup security passwordless login", "name": "security passwordless login", "summary": "Enable or disable passwordless boot and wake from sleep", "args": "[1|3|always|--active|--disable]", "requires_sudo": true},
+    {"route": "omarchy setup security secure boot", "name": "security secure boot", "summary": "Guide through enabling, checking, or disabling UEFI Secure Boot", "requires_sudo": true},
+    {"route": "omarchy setup security ssh agent", "name": "security ssh agent", "summary": "Enable an SSH agent (gcr-ssh-agent) that prompts for key passphrases graphically."},
+    {"route": "omarchy setup security sshd", "name": "security sshd", "summary": "Set up the OpenSSH server, open the firewall, and authorize an SSH key", "args": "[--key=<public-key>] [--gh-keys <github-username>]", "examples": ["omarchy-setup-security-sshd", "omarchy-setup-security-sshd --gh-keys dhh", "omarchy-setup-security-sshd --key=\"ssh-ed25519 AAAA... user@host\""], "requires_sudo": true},
+    {"route": "omarchy setup security sudoless docker", "name": "security sudoless docker", "summary": "Enable sudoless Docker by adding your user to the docker group (root-equivalent!)", "requires_sudo": true}
+  ]},
+  {"name": "share", "commands": [
+    {"route": "omarchy share", "name": "share", "summary": "Share clipboard, files, or folders with LocalSend", "args": "<clipboard|file|folder> [path...]", "examples": ["omarchy share clipboard", "omarchy share file ~/Downloads/example.txt"], "aliases": ["omarchy menu share"]}
+  ]},
+  {"name": "shell", "commands": [
+    {"route": "omarchy shell", "name": "shell", "summary": "Send an IPC call to the running Omarchy shell", "args": "[-q] <target> <method> [args...]", "examples": ["omarchy shell shell ping", "omarchy-shell shell toggle omarchy.menu '{\"menu\":\"root\"}'"]}
+  ]},
+  {"name": "show", "commands": [
+    {"route": "omarchy show done", "name": "done", "summary": "Display a \"Done!\" or \"Failed!\" message and wait for user to press any key.", "args": "[exit-code]"},
+    {"route": "omarchy show logo", "name": "logo", "summary": "Display the Omarchy logo in the terminal using green color."}
+  ]},
+  {"name": "snapshot", "commands": [
+    {"route": "omarchy snapshot", "name": "snapshot", "summary": "Create, list, boot into or restore system snapshots", "args": "<create|list|boot NUMBER|restore [NUMBER|backup|--cancel]>", "examples": ["omarchy snapshot create", "omarchy snapshot boot 12", "omarchy snapshot restore 12"], "requires_sudo": true}
+  ]},
+  {"name": "sudo", "commands": [
+    {"route": "omarchy sudo keepalive", "name": "keepalive", "summary": "Prompt for sudo once and keep the credential alive in the background.", "requires_sudo": true},
+    {"route": "omarchy sudo passwordless", "name": "passwordless", "summary": "Toggle passwordless sudo for the current user.", "args": "[MINUTES|permanent|--active|--disable]", "requires_sudo": true}
+  ]},
+  {"name": "system", "commands": [
+    {"route": "omarchy system", "name": "system", "summary": "Log out, reboot, reboot to the BIOS, or shut down after closing applications", "args": "<logout|reboot|firmware|shutdown>", "examples": ["omarchy system logout", "omarchy system reboot", "omarchy system firmware", "omarchy system shutdown"], "aliases": ["omarchy logout", "omarchy reboot", "omarchy shutdown"]},
+    {"route": "omarchy system lock", "name": "lock", "summary": "Lock the computer and turn off the display", "examples": ["omarchy system lock"]},
+    {"route": "omarchy system stats", "name": "stats", "summary": "Print CPU and memory stats for the shell", "args": "[--bar-widget]"},
+    {"route": "omarchy system wake", "name": "wake", "summary": "Wake displays and restore brightness after idle", "examples": ["omarchy system wake"]}
+  ]},
+  {"name": "tailscale", "commands": [
+    {"route": "omarchy tailscale receive", "name": "receive", "summary": "Save incoming Taildrop files and announce them", "args": "[--once] [directory]", "examples": ["omarchy tailscale receive", "omarchy tailscale receive --once ~/Desktop"]},
+    {"route": "omarchy tailscale send", "name": "send", "summary": "Send files to a machine on your tailnet with Taildrop", "args": "<machine> [file...]", "examples": ["omarchy tailscale send dhh-fd", "omarchy tailscale send dhh-fd ~/Downloads/notes.pdf"]}
+  ]},
+  {"name": "toggle", "commands": [
+    {"route": "omarchy toggle", "name": "toggle", "summary": "Toggle Omarchy features between enabled and disabled", "args": "<flag-name> [toggle|on|off]"},
+    {"route": "omarchy toggle animations", "name": "animations", "summary": "Toggle animations, blur and shadows, which are slow without a GPU", "args": "[toggle|on|off]", "examples": ["omarchy toggle animations", "omarchy toggle animations off", "omarchy toggle animations on"]},
+    {"route": "omarchy toggle bar", "name": "bar", "summary": "Toggle bar visibility without killing the Omarchy shell (on hides the bar, off shows it)", "args": "[toggle|on|off]", "examples": ["omarchy toggle bar", "omarchy toggle bar off", "omarchy toggle bar on"]},
+    {"route": "omarchy toggle crash capture", "name": "crash capture", "summary": "Toggle crash capture notifications"},
+    {"route": "omarchy toggle enabled", "name": "enabled", "summary": "Check if a toggle is enabled (flag file exists)", "args": "<flag-name>"},
+    {"route": "omarchy toggle fullscreen desktop", "name": "fullscreen desktop", "summary": "Toggle a full screen desktop: hide the top bar and remove the window gaps together", "args": "[toggle|on|off]", "examples": ["omarchy toggle fullscreen desktop", "omarchy toggle fullscreen desktop off", "omarchy toggle fullscreen desktop on"]},
+    {"route": "omarchy toggle idle", "name": "idle", "summary": "Toggle idle behavior so the system either idles normally or stays awake", "args": "[toggle|stay-awake|allow-idle|status]", "examples": ["omarchy toggle idle", "omarchy toggle idle stay-awake", "omarchy-toggle-idle --status"]},
+    {"route": "omarchy toggle nightlight", "name": "nightlight", "summary": "Toggle nightlight screen temperature", "args": "[--status]", "examples": ["omarchy toggle nightlight"]},
+    {"route": "omarchy toggle notification silencing", "name": "notification silencing", "summary": "Toggle notification do-not-disturb mode"},
+    {"route": "omarchy toggle screensaver", "name": "screensaver", "summary": "Toggle screensaver availability"},
+    {"route": "omarchy toggle suspend", "name": "suspend", "summary": "Toggle suspend availability in the system menu"},
+    {"route": "omarchy toggle theme sync", "name": "theme sync", "summary": "Toggle mirroring theme changes to and from your herdr machines"}
+  ]},
+  {"name": "transcode", "commands": [
+    {"route": "omarchy transcode", "name": "transcode", "summary": "Transcode pictures and videos for sharing", "args": "[--path path] [input] [format] [resolution]", "examples": ["omarchy transcode", "omarchy transcode --path ~/Downloads", "omarchy transcode ~/Videos/demo.mov mp4 1080p", "omarchy transcode ~/Pictures/background.heic jpg medium"]},
+    {"route": "omarchy transcode ascii", "name": "ascii", "summary": "Transcode an image into ASCII/Unicode art text", "args": "<input-image.svg|png> <output-path> [--width <columns>] [--height <rows>] [--mode <braille|block>] [--threshold <percent>] [--invert]", "examples": ["omarchy transcode ascii ~/logo.svg /tmp/logo.txt", "omarchy transcode ascii ~/logo.png ~/.config/omarchy/branding/screensaver.txt --width 80"]}
+  ]},
+  {"name": "tui", "commands": [
+    {"route": "omarchy tui install", "name": "install", "summary": "Create a desktop launcher for a terminal UI app", "args": "[name command window-style icon-url-or-name]"},
+    {"route": "omarchy tui remove", "name": "remove", "summary": "Remove a terminal UI desktop launcher", "args": "[name]"},
+    {"route": "omarchy tui remove all", "name": "remove all", "summary": "Remove all TUIs installed via omarchy-tui-install."}
+  ]},
+  {"name": "update", "commands": [
+    {"route": "omarchy update", "name": "update", "summary": "Update Omarchy and system packages", "args": "[-y]", "examples": ["omarchy update", "omarchy update -y"], "aliases": ["omarchy up"], "requires_sudo": true},
+    {"route": "omarchy update analyze logs", "name": "analyze logs", "summary": "Check the update log for known failure conditions", "args": "[start byte]"},
+    {"route": "omarchy update aur pkgs", "name": "aur pkgs", "summary": "Update AUR packages if any are installed"},
+    {"route": "omarchy update available", "name": "available", "summary": "Check whether Omarchy updates are available."},
+    {"route": "omarchy update confirm", "name": "confirm", "summary": "Prompt for confirmation before starting an update"},
+    {"route": "omarchy update dev", "name": "dev", "summary": "Update the active Omarchy dev checkout"},
+    {"route": "omarchy update firmware", "name": "firmware", "summary": "Update system firmware using fwupd. Ensures the fwupd EFI binary is installed", "requires_sudo": true},
+    {"route": "omarchy update keyring", "name": "keyring", "summary": "Ensure the Omarchy, Arch and (on aarch64) Arch Linux ARM keyring packages are installed and populated", "requires_sudo": true},
+    {"route": "omarchy update mise", "name": "mise", "summary": "Update mise-managed tools"},
+    {"route": "omarchy update orphan pkgs", "name": "orphan pkgs", "summary": "Review and optionally remove orphaned system packages after updates", "args": "[-y]", "examples": ["omarchy update orphan-pkgs", "omarchy update orphan-pkgs -y"], "requires_sudo": true},
+    {"route": "omarchy update pkg prune", "name": "pkg prune", "summary": "Prune superseded versions from the pacman package cache", "requires_sudo": true},
+    {"route": "omarchy update restart", "name": "restart", "summary": "Prompt for required reboot or service restarts after updates", "args": "[--services-only|--reboot-only]"},
+    {"route": "omarchy update system pkgs", "name": "system pkgs", "summary": "Update system packages with pacman", "requires_sudo": true},
+    {"route": "omarchy update time", "name": "time", "summary": "Restart system time synchronization", "requires_sudo": true}
+  ]},
+  {"name": "upgrade", "commands": [
+    {"route": "omarchy upgrade to quattro", "name": "to quattro", "summary": "Upgrade a legacy Omarchy install to the package-backed Omarchy quattro layout.", "args": "[--yes] [--reboot] [--dev] [--channel stable|rc|edge] [--user USER]", "examples": ["omarchy upgrade to quattro", "omarchy upgrade to quattro --dev"], "requires_sudo": true}
+  ]},
+  {"name": "version", "commands": [
+    {"route": "omarchy version", "name": "version", "summary": "Print the installed Omarchy version"},
+    {"route": "omarchy version channel", "name": "channel", "summary": "Print the active Omarchy mirror and package channel"},
+    {"route": "omarchy version pkgs", "name": "pkgs", "summary": "Print when system packages were last upgraded"}
+  ]},
+  {"name": "voxtype", "commands": [
+    {"route": "omarchy voxtype config", "name": "config", "summary": "Open Voxtype configuration"},
+    {"route": "omarchy voxtype model", "name": "model", "summary": "Open Voxtype AI model setup"}
+  ]},
+  {"name": "weather", "commands": [
+    {"route": "omarchy weather icon", "name": "icon", "summary": "Returns a weather condition icon, adjusted for live sunrise and sunset."},
+    {"route": "omarchy weather location", "name": "location", "summary": "Show or set the location used for weather reports"},
+    {"route": "omarchy weather status", "name": "status", "summary": "Returns a formatted weather status string with temperature and wind speed."}
+  ]},
+  {"name": "webapp", "commands": [
+    {"route": "omarchy webapp handler hey", "name": "handler hey", "summary": "Open HEY webmail and translate mailto links", "args": "[url]"},
+    {"route": "omarchy webapp handler zoom", "name": "handler zoom", "summary": "Open Zoom web meetings from browser protocol links", "args": "[url]"},
+    {"route": "omarchy webapp install", "name": "install", "summary": "Create a desktop launcher for a web app", "args": "[name url icon-url-or-name [custom-exec] [mime-types]]"},
+    {"route": "omarchy webapp remove", "name": "remove", "summary": "Remove a web app desktop launcher", "args": "[name]"},
+    {"route": "omarchy webapp remove all", "name": "remove all", "summary": "Remove all web apps installed via omarchy-webapp-install."}
+  ]},
+  {"name": "windows", "commands": [
+    {"route": "omarchy windows key", "name": "key", "summary": "Print the OEM Windows product key stored in firmware", "requires_sudo": true},
+    {"route": "omarchy windows vm", "name": "vm", "summary": "Install, launch, stop, inspect, or remove the Windows VM", "args": "install | launch [-k|--keep-alive] | stop | status | remove", "requires_sudo": true}
+  ]}
+]
