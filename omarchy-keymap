@@ -1,16 +1,79 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != --open ]; }; then
-  echo 'Usage: omarchy-keymap [--open]' >&2
-  exit 2
+usage() {
+  cat <<'EOF'
+Usage: omarchy-keymap [option]
+
+  --preview  Preview bindings using the local command catalog if available
+  --demo     Preview with the bundled catalog, without querying Omarchy
+  --init     Initialize desktop settings and print Hyprland setup instructions
+  --live     Edit an initialized Hyprland desktop
+  --open     Open the live editor in the Omarchy browser
+  --version  Print the package version
+  --help     Show this help
+
+Defaults to preview until the Hyprland bridge has loaded. Preview changes
+reset on reload. Requires Bun on PATH; desktop integration requires Linux.
+EOF
+}
+
+if [ "$#" -gt 1 ]; then usage >&2; exit 2; fi
+case "${1-}" in
+  -h|--help) usage; exit 0 ;;
+  ''|--preview|--demo|--init|--live|--open|-v|--version) ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+if ! command -v bun >/dev/null 2>&1; then
+  echo 'omarchy-keymap requires Bun on PATH: https://bun.sh/' >&2
+  exit 1
 fi
 
 umask 077
-cd "$HOME/.local/share/omarchy-keymap"
+# npm links the executable into a bin directory outside the package.
+entry=$(realpath "$0")
+cd "${entry%/*}"
+config="$HOME/.config/omarchy-keymap"
+case "${1-}" in
+  -v|--version) exec bun -e 'console.log(require("./package.json").version)' ;;
+  --preview) exec bun server.js ;;
+  --demo) exec bun server.js --demo ;;
+  '') if [ ! -f "$config/defaults" ]; then exec bun server.js; fi ;;
+  --init)
+    if ! command -v xkbcli >/dev/null 2>&1; then
+      echo 'Desktop setup requires xkbcli on Omarchy Linux.' >&2
+      exit 1
+    fi
+    bun desktop.js --init
+    cat <<EOF
+Settings initialized in $config. Your Hyprland configuration was not changed.
+
+Install the bridge and Backspace helper (requires cc and Wayland headers):
+  cd "$PWD"
+  mkdir -p "\$HOME/.local/share/omarchy-keymap"
+  install -m 644 desktop.lua "\$HOME/.local/share/omarchy-keymap/desktop.lua"
+  cc keymap-bksp.c -o "\$HOME/.local/share/omarchy-keymap/keymap-bksp" -lwayland-client
+
+In your Hyprland Lua configuration, surround the default bindings with:
+  local apply_keymap = dofile(os.getenv('HOME') .. '/.local/share/omarchy-keymap/desktop.lua')
+  -- existing default bindings
+  apply_keymap()
+
+This selects a US layout and turns Caps Lock into a layer key.
+Reload Hyprland, then run omarchy-keymap --live.
+EOF
+    exit 0 ;;
+esac
+
+if [ ! -f "$config/token" ] || [ ! -f "$config/bindings.lua" ] || [ ! -f "$config/defaults" ]; then
+  echo 'Desktop not ready. Run omarchy-keymap --init and load the Hyprland bridge first.' >&2
+  exit 1
+fi
 # SSH terminals do not inherit the desktop's compositor socket.
 if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
   HYPRLAND_INSTANCE_SIGNATURE=$(systemctl --user show-environment | sed -n 's/^HYPRLAND_INSTANCE_SIGNATURE=//p')
   export HYPRLAND_INSTANCE_SIGNATURE
 fi
-exec "$HOME/.local/share/mise/shims/bun" prototype.js --live "$@"
+if [ "${1-}" = --open ]; then exec bun server.js --live --open; fi
+exec bun server.js --live

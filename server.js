@@ -2,36 +2,48 @@ import { createGenerator } from '@unocss/core'
 import presetWind3 from '@unocss/preset-wind3'
 import { loadCatalog } from './catalog/index.js'
 
-/** Only serve the prototype, never the project directory. */
-const files = ['index.html', 'style.css', 'i18n.js', 'editor.js', 'keymap.js', 'timing.js', 'backup.js', 'shortcuts.js', 'library.js', 'commands.js', 'policy.js', 'queries.js', ...new Bun.Glob('params/**/*.js').scanSync('.')]
+/** Resolve assets from the installed package, never the caller's working directory.
+ * @param {string} name Package-relative asset path. */
+const asset = name => Bun.file(`${import.meta.dir}/${name}`)
+/** Only browser modules are public; never serve desktop code or catalog sources. */
+const files = [
+  'style.css', 'i18n.js', 'editor.js', 'keymap.js', 'timing.js', 'backup.js',
+  'shortcuts.js', 'library.js', 'commands.js', 'policy.js', 'queries.js',
+  ...new Bun.Glob('params/*.js').scanSync(import.meta.dir)
+]
 /** Generate utility styles once, with no browser dependency or build step. */
 const uno = await createGenerator({ presets: [presetWind3()] })
-/** @type {string[]} */
-const sources = await Promise.all(['index.html', 'editor.js', 'library.js'].map(file => Bun.file(file).text()))
+/** The entry page and scripts containing utility classes. */
+const [page, editor, library] = await Promise.all([
+  asset('index.html').text(), asset('editor.js').text(), asset('library.js').text()
+])
 /** Compiled utilities. */
-const { css } = await uno.generate(sources.join('\n'))
+const { css } = await uno.generate(`${page}\n${editor}\n${library}`)
 /** @type {Record<string, Response | {GET: Function}>} */
-const routes = { '/uno.css': new Response(css, { headers: { 'Content-Type': 'text/css', 'Cache-Control': 'no-cache' } }) }
-for (const file of files) routes[file === 'index.html' ? '/' : `/${file}`] = new Response(Bun.file(file), {
-  headers: { 'Cache-Control': 'no-cache' }
-})
+const routes = {
+  '/uno.css': new Response(css, { headers: { 'Content-Type': 'text/css', 'Cache-Control': 'no-cache' } })
+}
+/** @type {string} Public asset path. */
+for (const file of files) routes[`/${file}`] = new Response(asset(file), { headers: { 'Cache-Control': 'no-cache' } })
 
 /** Desktop integration is opt-in. Demo and standalone previews cannot write system settings. */
 const demo = Bun.argv.includes('--demo')
 /** Only the live editor accepts authenticated desktop edits. */
 const live = !demo && Bun.argv.includes('--live')
+/** The live page must not survive a restart in the browser cache. */
+const headers = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': live ? 'no-store' : 'no-cache' })
+/** Preview and desktop use the same entry page. */
+let html = page
 if (live) {
   /** Client assets remain read-only, with a separate entry point for authenticated settings. */
   const { liveRoutes } = await import('./desktop.js')
   routes['/api/keymap'] = liveRoutes()
   /** Existing desktop windows may still have an unversioned module in the HTTP cache. */
-  const html = sources[0].replace('<html ', '<html data-live ')
-    .replace('src="/editor.js"', `src="/editor.js?v=${Bun.hash(sources[1])}"`)
-  routes['/'] = new Response(html, { headers: {
-    'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
-    'Content-Security-Policy': "frame-ancestors 'none'; default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-  } })
+  html = page.replace('<html ', '<html data-live ')
+    .replace('src="/editor.js"', `src="/editor.js?v=${Bun.hash(editor)}"`)
+  headers.set('Content-Security-Policy', "frame-ancestors 'none'; default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'")
 }
+routes['/'] = new Response(html, { headers })
 /** @param {boolean} advanced Include internal entries for read-only browsing. */
 function catalogResponse(advanced) {
   /** Cache successful reads for this session, allowing a retry after a CLI error. */
